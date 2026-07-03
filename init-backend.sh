@@ -30,7 +30,10 @@ echo "✅ Composer installed"
 echo ""
 
 # Navigate to backend directory
-cd "$(dirname "$0")/backend" || mkdir -p backend && cd backend
+if [ ! -d "$(dirname "$0")/backend" ]; then
+    mkdir -p "$(dirname "$0")/backend"
+fi
+cd "$(dirname "$0")/backend"
 
 echo "📁 Working directory: $(pwd)"
 echo ""
@@ -46,6 +49,10 @@ if [ -f "artisan" ]; then
     fi
 else
     echo "📦 Creating Laravel 12 project..."
+    # Remove .gitkeep if exists
+    if [ -f ".gitkeep" ]; then
+        rm .gitkeep
+    fi
     composer create-project laravel/laravel . "12.*" --quiet
     echo "✅ Laravel created"
 fi
