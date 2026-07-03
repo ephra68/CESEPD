@@ -1,0 +1,69 @@
+# Root .gitignore
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.eslintcache
+
+# PHP/Composer
+vendor/
+composer.lock
+
+# Laravel
+storage/
+bootstrap/cache/
+.rnd
+*.pem
+
+# Build outputs
+dist/
+build/
+
+# Testing
+coverage/
+.coverage
+*.lcov
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Docker
+.dockerignore
+
+# Git
+.gitkeep
+
+# Project specific
+*.bak
+*.backup
+~*
