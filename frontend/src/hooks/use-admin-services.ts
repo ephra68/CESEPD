@@ -18,7 +18,7 @@ export function useAdminServices() {
 
   // Update service
   const updateMutation = useMutation({
-    mutationFn: async ({ id, data }: { id: number; data: Partial<Service> }) => {
+    mutationFn: async ({ id, data }: { id: string; data: Partial<Service> }) => {
       const response = await apiClient.put<Service>(`/admin/services/${id}`, data);
       return apiClient.unwrapResponse<Service>(response);
     },
@@ -29,7 +29,7 @@ export function useAdminServices() {
 
   // Delete service
   const deleteMutation = useMutation({
-    mutationFn: async (id: number) => {
+    mutationFn: async (id: string) => {
       const response = await apiClient.delete(`/admin/services/${id}`);
       return apiClient.unwrapResponse(response);
     },

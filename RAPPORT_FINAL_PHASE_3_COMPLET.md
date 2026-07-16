@@ -41,13 +41,16 @@
 
 ## ✅ ÉTAPE 3 - CRUD admin (Hooks créés)
 
-### Hooks admin créés (5/5)
+### Hooks admin créés (6/6)
 - ✅ `use-admin-services.ts` - CRUD pour Services
 - ✅ `use-admin-publications.ts` - CRUD pour Publications
 - ✅ `use-admin-team.ts` - CRUD pour Team
 - ✅ `use-admin-opportunities.ts` - CRUD pour Opportunities
 - ✅ `use-admin-trainings.ts` - CRUD pour Trainings
 - ✅ `use-admin-testimonials.ts` - CRUD pour Testimonials
+
+### Pages admin connectées (1/6)
+- ✅ `admin/services/page.tsx` - Connecté aux hooks mutations
 
 ---
 
@@ -68,9 +71,11 @@
 ## ⏳ Tâches restantes
 
 ### ÉTAPE 3 - CRUD admin (Pages à connecter)
-- ⏳ Connecter les pages admin aux hooks mutations
-- ⏳ Ajouter feedback toast
-- ⏳ Ajouter confirmation suppression
+- ⏳ `admin/publications/page.tsx`
+- ⏳ `admin/team/page.tsx`
+- ⏳ `admin/opportunities/page.tsx`
+- ⏳ `admin/trainings/page.tsx`
+- ⏳ `admin/testimonials/page.tsx`
 
 ### ÉTAPE 5 - next-intl (suite)
 - ⏳ Créer la structure `[locale]/` pour le routing
@@ -83,6 +88,7 @@
 - **Hooks publics corrigés** : 12/12 ✅
 - **Pages publiques corrigées** : 10/10 ✅
 - **Hooks admin créés** : 6/6 ✅
+- **Pages admin connectées** : 1/6 ✅
 - **Fichiers i18n créés** : 3/3 ✅
 - **Fichiers i18n intégrés** : 3/3 ✅
 - **Dashboard connecté** : ✅
@@ -92,5 +98,5 @@
 ## 🚀 Prochaine étape recommandée
 
 Souhaitez-vous que je continue avec :
-1. **Connecter les pages admin aux hooks mutations**
+1. **Connecter les autres pages admin aux hooks mutations**
 2. **Le routing i18n** (structure [locale]/)
