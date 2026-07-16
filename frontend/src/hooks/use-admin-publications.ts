@@ -16,7 +16,7 @@ export function useAdminPublications() {
   });
 
   const updateMutation = useMutation({
-    mutationFn: async ({ id, data }: { id: number; data: Partial<Publication> }) => {
+    mutationFn: async ({ id, data }: { id: string; data: Partial<Publication> }) => {
       const response = await apiClient.put<Publication>(`/admin/publications/${id}`, data);
       return apiClient.unwrapResponse<Publication>(response);
     },
@@ -26,7 +26,7 @@ export function useAdminPublications() {
   });
 
   const deleteMutation = useMutation({
-    mutationFn: async (id: number) => {
+    mutationFn: async (id: string) => {
       const response = await apiClient.delete(`/admin/publications/${id}`);
       return apiClient.unwrapResponse(response);
     },

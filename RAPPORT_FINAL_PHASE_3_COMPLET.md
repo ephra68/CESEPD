@@ -49,8 +49,13 @@
 - ✅ `use-admin-trainings.ts` - CRUD pour Trainings
 - ✅ `use-admin-testimonials.ts` - CRUD pour Testimonials
 
-### Pages admin connectées (1/6)
+### Pages admin connectées (6/6)
 - ✅ `admin/services/page.tsx` - Connecté aux hooks mutations
+- ✅ `admin/publications/page.tsx` - Connecté aux hooks mutations
+- ✅ `admin/team/page.tsx` - Connecté aux hooks mutations
+- ✅ `admin/opportunities/page.tsx` - Connecté aux hooks mutations
+- ✅ `admin/trainings/page.tsx` - Connecté aux hooks mutations
+- ✅ `admin/testimonials/page.tsx` - Connecté aux hooks mutations
 
 ---
 
@@ -70,13 +75,6 @@
 
 ## ⏳ Tâches restantes
 
-### ÉTAPE 3 - CRUD admin (Pages à connecter)
-- ⏳ `admin/publications/page.tsx`
-- ⏳ `admin/team/page.tsx`
-- ⏳ `admin/opportunities/page.tsx`
-- ⏳ `admin/trainings/page.tsx`
-- ⏳ `admin/testimonials/page.tsx`
-
 ### ÉTAPE 5 - next-intl (suite)
 - ⏳ Créer la structure `[locale]/` pour le routing
 - ⏳ Ajouter le sélecteur de langue dans le header
@@ -88,7 +86,7 @@
 - **Hooks publics corrigés** : 12/12 ✅
 - **Pages publiques corrigées** : 10/10 ✅
 - **Hooks admin créés** : 6/6 ✅
-- **Pages admin connectées** : 1/6 ✅
+- **Pages admin connectées** : 6/6 ✅
 - **Fichiers i18n créés** : 3/3 ✅
 - **Fichiers i18n intégrés** : 3/3 ✅
 - **Dashboard connecté** : ✅
@@ -97,6 +95,4 @@
 
 ## 🚀 Prochaine étape recommandée
 
-Souhaitez-vous que je continue avec :
-1. **Connecter les autres pages admin aux hooks mutations**
-2. **Le routing i18n** (structure [locale]/)
+Souhaitez-vous que je continue avec **le routing i18n** (structure [locale]/) ?

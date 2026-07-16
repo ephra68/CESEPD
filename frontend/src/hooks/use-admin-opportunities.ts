@@ -16,7 +16,7 @@ export function useAdminOpportunities() {
   });
 
   const updateMutation = useMutation({
-    mutationFn: async ({ id, data }: { id: number; data: Partial<Opportunity> }) => {
+    mutationFn: async ({ id, data }: { id: string; data: Partial<Opportunity> }) => {
       const response = await apiClient.put<Opportunity>(`/admin/opportunities/${id}`, data);
       return apiClient.unwrapResponse<Opportunity>(response);
     },
@@ -26,7 +26,7 @@ export function useAdminOpportunities() {
   });
 
   const deleteMutation = useMutation({
-    mutationFn: async (id: number) => {
+    mutationFn: async (id: string) => {
       const response = await apiClient.delete(`/admin/opportunities/${id}`);
       return apiClient.unwrapResponse(response);
     },

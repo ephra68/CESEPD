@@ -16,7 +16,7 @@ export function useAdminTeam() {
   });
 
   const updateMutation = useMutation({
-    mutationFn: async ({ id, data }: { id: number; data: Partial<Consultant> }) => {
+    mutationFn: async ({ id, data }: { id: string; data: Partial<Consultant> }) => {
       const response = await apiClient.put<Consultant>(`/admin/team/${id}`, data);
       return apiClient.unwrapResponse<Consultant>(response);
     },
@@ -26,7 +26,7 @@ export function useAdminTeam() {
   });
 
   const deleteMutation = useMutation({
-    mutationFn: async (id: number) => {
+    mutationFn: async (id: string) => {
       const response = await apiClient.delete(`/admin/team/${id}`);
       return apiClient.unwrapResponse(response);
     },

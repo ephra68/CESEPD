@@ -16,7 +16,7 @@ export function useAdminTestimonials() {
   });
 
   const updateMutation = useMutation({
-    mutationFn: async ({ id, data }: { id: number; data: Partial<Testimonial> }) => {
+    mutationFn: async ({ id, data }: { id: string; data: Partial<Testimonial> }) => {
       const response = await apiClient.put<Testimonial>(`/admin/testimonials/${id}`, data);
       return apiClient.unwrapResponse<Testimonial>(response);
     },
@@ -26,7 +26,7 @@ export function useAdminTestimonials() {
   });
 
   const deleteMutation = useMutation({
-    mutationFn: async (id: number) => {
+    mutationFn: async (id: string) => {
       const response = await apiClient.delete(`/admin/testimonials/${id}`);
       return apiClient.unwrapResponse(response);
     },
