@@ -8,8 +8,7 @@ import { CardSkeleton } from '@/components/ui/skeleton';
 import { useTestimonials } from '@/hooks/use-testimonials';
 
 export default function TemoignagesPage() {
-  const { data: testimonialsData, isLoading, error } = useTestimonials();
-  const testimonials = testimonialsData?.data || [];
+  const { data: testimonials, isLoading, error } = useTestimonials();
 
   return (
     <MainLayout>
@@ -37,7 +36,7 @@ export default function TemoignagesPage() {
                 Réessayer
               </button>
             </div>
-          ) : testimonials.length > 0 ? (
+          ) : (testimonials && testimonials.length > 0) ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {testimonials.map((testimonial, index) => (
                 <motion.div

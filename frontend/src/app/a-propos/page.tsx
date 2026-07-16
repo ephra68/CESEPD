@@ -11,11 +11,8 @@ import { useTeam } from '@/hooks/use-team';
 import Link from 'next/link';
 
 export default function AProposPage() {
-  const { data: statsData, isLoading: statsLoading, error: statsError } = useStats();
-  const { data: teamData, isLoading: teamLoading, error: teamError } = useTeam();
-  
-  const stats = statsData || { years_experience: 15, projects_completed: 200, consultants: 50, countries: 12 };
-  const team = teamData?.data || [];
+  const { data: stats, isLoading: statsLoading, error: statsError } = useStats();
+  const { data: team, isLoading: teamLoading, error: teamError } = useTeam();
 
   return (
     <MainLayout>
@@ -82,7 +79,7 @@ export default function AProposPage() {
               <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
               <p className="text-muted-foreground">Impossible de charger les statistiques</p>
             </div>
-          ) : (
+          ) : stats ? (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               {[
                 { value: stats.years_experience, suffix: '+', label: "Années d'expérience" },
@@ -106,7 +103,7 @@ export default function AProposPage() {
                 </motion.div>
               ))}
             </div>
-          )}
+          ) : null}
         </Container>
       </SectionWrapper>
 
@@ -190,7 +187,7 @@ export default function AProposPage() {
               <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
               <p className="text-muted-foreground">Impossible de charger l'équipe</p>
             </div>
-          ) : team.length > 0 ? (
+          ) : (team && team.length > 0) ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {team.slice(0, 4).map((member, index) => (
                 <motion.div
@@ -203,7 +200,7 @@ export default function AProposPage() {
                 >
                   <div className="w-24 h-24 rounded-full bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center mx-auto mb-4">
                     {member.image ? (
-                      <img src={member.image} alt={member.name} className="w-full h-full rounded-full object-cover" />
+                      <img src={member.image} alt={`${member.first_name} ${member.last_name}`} className="w-full h-full rounded-full object-cover" />
                     ) : (
                       <Users className="h-10 w-10 text-primary/30" />
                     )}

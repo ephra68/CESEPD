@@ -9,8 +9,7 @@ import { CardSkeleton } from '@/components/ui/skeleton';
 import { useOpportunities } from '@/hooks/use-opportunities';
 
 export default function OpportunitesPage() {
-  const { data: opportunitiesData, isLoading, error } = useOpportunities();
-  const opportunities = opportunitiesData?.data || [];
+  const { data: opportunities, isLoading, error } = useOpportunities();
 
   return (
     <MainLayout>
@@ -35,7 +34,7 @@ export default function OpportunitesPage() {
                 Réessayer
               </Button>
             </div>
-          ) : opportunities.length > 0 ? (
+          ) : (opportunities && opportunities.length > 0) ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {opportunities.map((opp, index) => (
                 <motion.div

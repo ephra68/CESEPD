@@ -9,8 +9,7 @@ import { CardSkeleton } from '@/components/ui/skeleton';
 import { usePublications } from '@/hooks/use-publications';
 
 export default function PublicationsPage() {
-  const { data: publicationsData, isLoading, error } = usePublications();
-  const publications = publicationsData?.data || [];
+  const { data: publications, isLoading, error } = usePublications();
 
   return (
     <MainLayout>
@@ -35,7 +34,7 @@ export default function PublicationsPage() {
                 Réessayer
               </Button>
             </div>
-          ) : publications.length > 0 ? (
+          ) : (publications && publications.length > 0) ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {publications.map((pub, index) => (
                 <motion.div

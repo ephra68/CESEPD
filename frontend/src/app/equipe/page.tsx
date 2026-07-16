@@ -9,8 +9,7 @@ import { TeamCardSkeleton } from '@/components/ui/skeleton';
 import { useTeam } from '@/hooks/use-team';
 
 export default function EquipePage() {
-  const { data: teamData, isLoading, error } = useTeam();
-  const team = teamData?.data || [];
+  const { data: team, isLoading, error } = useTeam();
 
   return (
     <MainLayout>
@@ -35,7 +34,7 @@ export default function EquipePage() {
                 Réessayer
               </Button>
             </div>
-          ) : team.length > 0 ? (
+          ) : (team && team.length > 0) ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {team.map((member, index) => (
                 <motion.div
@@ -48,7 +47,7 @@ export default function EquipePage() {
                 >
                   <div className="aspect-square bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center">
                     {member.image ? (
-                      <img src={member.image} alt={member.name} className="w-full h-full object-cover" />
+                      <img src={member.image} alt={`${member.first_name} ${member.last_name}`} className="w-full h-full object-cover" />
                     ) : (
                       <Users className="h-16 w-16 text-primary/30" />
                     )}

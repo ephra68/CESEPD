@@ -9,8 +9,7 @@ import { CardSkeleton } from '@/components/ui/skeleton';
 import { useTrainings } from '@/hooks/use-trainings';
 
 export default function FormationsPage() {
-  const { data: trainingsData, isLoading, error } = useTrainings();
-  const trainings = trainingsData?.data || [];
+  const { data: trainings, isLoading, error } = useTrainings();
 
   return (
     <MainLayout>
@@ -35,7 +34,7 @@ export default function FormationsPage() {
                 Réessayer
               </Button>
             </div>
-          ) : trainings.length > 0 ? (
+          ) : (trainings && trainings.length > 0) ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {trainings.map((training, index) => (
                 <motion.div
