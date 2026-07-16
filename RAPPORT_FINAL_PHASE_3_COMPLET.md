@@ -25,7 +25,29 @@
 - ✅ `formations/page.tsx`
 - ✅ `opportunites/page.tsx`
 - ✅ `temoignages/page.tsx`
-- ✅ `contact/page.tsx` (déjà correct)
+- ✅ `contact/page.tsx`
+
+---
+
+## ✅ ÉTAPE 2 - Dashboard admin (Complétée)
+
+### Fichiers créés
+- ✅ `use-admin-stats.ts` - Hook pour récupérer les stats admin
+
+### Fichiers modifiés
+- ✅ `admin/dashboard/page.tsx` - Connecté aux données réelles via `useAdminStats`
+
+---
+
+## ✅ ÉTAPE 3 - CRUD admin (Hooks créés)
+
+### Hooks admin créés (5/5)
+- ✅ `use-admin-services.ts` - CRUD pour Services
+- ✅ `use-admin-publications.ts` - CRUD pour Publications
+- ✅ `use-admin-team.ts` - CRUD pour Team
+- ✅ `use-admin-opportunities.ts` - CRUD pour Opportunities
+- ✅ `use-admin-trainings.ts` - CRUD pour Trainings
+- ✅ `use-admin-testimonials.ts` - CRUD pour Testimonials
 
 ---
 
@@ -45,13 +67,8 @@
 
 ## ⏳ Tâches restantes
 
-### ÉTAPE 2 - Dashboard admin
-- ⏳ Créer `useAdminStats()` hook
-- ⏳ Connecter le dashboard aux données réelles
-- ⏳ Utiliser `charts.tsx` pour les graphiques
-
-### ÉTAPE 3 - CRUD admin
-- ⏳ Ajouter mutations pour Services, Publications, Team, Opportunities, Trainings, Testimonials
+### ÉTAPE 3 - CRUD admin (Pages à connecter)
+- ⏳ Connecter les pages admin aux hooks mutations
 - ⏳ Ajouter feedback toast
 - ⏳ Ajouter confirmation suppression
 
@@ -63,16 +80,17 @@
 ---
 
 ## 📊 Statistiques finales
-- **Hooks corrigés** : 12/12 ✅
-- **Pages corrigées** : 10/10 ✅
+- **Hooks publics corrigés** : 12/12 ✅
+- **Pages publiques corrigées** : 10/10 ✅
+- **Hooks admin créés** : 6/6 ✅
 - **Fichiers i18n créés** : 3/3 ✅
 - **Fichiers i18n intégrés** : 3/3 ✅
+- **Dashboard connecté** : ✅
 
 ---
 
 ## 🚀 Prochaine étape recommandée
 
 Souhaitez-vous que je continue avec :
-1. **Le dashboard admin** (useAdminStats, graphiques)
-2. **Les mutations CRUD admin**
-3. **Le routing i18n** (structure [locale]/)
+1. **Connecter les pages admin aux hooks mutations**
+2. **Le routing i18n** (structure [locale]/)

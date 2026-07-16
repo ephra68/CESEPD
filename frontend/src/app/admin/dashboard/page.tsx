@@ -4,36 +4,22 @@ import { motion } from 'framer-motion';
 import { Users, FileText, Briefcase, Calendar, MessageSquare, Eye, TrendingUp, AlertCircle } from 'lucide-react';
 import { AdminLayout } from '@/components/admin/admin-layout';
 import { useAuth } from '@/hooks/use-auth';
+import { useAdminStats } from '@/hooks/use-admin-stats';
 import { useEffect } from 'react';
 import { BarChart, StatCard } from '@/components/features/charts';
 
-const stats = [
-  { label: 'Services', value: 7, icon: Briefcase, color: 'bg-blue-500' },
-  { label: 'Publications', value: 12, icon: FileText, color: 'bg-green-500' },
-  { label: 'Opportunités', value: 5, icon: Briefcase, color: 'bg-purple-500' },
-  { label: 'Formations', value: 6, icon: Calendar, color: 'bg-orange-500' },
-  { label: 'Équipe', value: 4, icon: Users, color: 'bg-pink-500' },
-  { label: 'Messages', value: 8, icon: MessageSquare, color: 'bg-indigo-500' },
-];
-
-const recentActivity = [
-  { action: 'Nouveau message de contact', time: 'Il y a 2 heures', type: 'contact' },
-  { action: 'Publication ajoutée', time: 'Il y a 5 heures', type: 'publication' },
-  { action: 'Opportunité créée', time: 'Il y a 1 jour', type: 'opportunity' },
-  { action: 'Formation mise à jour', time: 'Il y a 2 jours', type: 'training' },
-];
-
 export default function AdminDashboardPage() {
-  const { isAuthenticated, user, isLoading } = useAuth();
+  const { isAuthenticated, user, isLoading: authLoading } = useAuth();
+  const { data: stats, isLoading: statsLoading, error: statsError } = useAdminStats();
 
   // Rediriger vers login si non authentifié
   useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
+    if (!authLoading && !isAuthenticated) {
       window.location.href = '/admin';
     }
-  }, [isAuthenticated, isLoading]);
+  }, [isAuthenticated, authLoading]);
 
-  if (isLoading || !isAuthenticated) {
+  if (authLoading || !isAuthenticated) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
@@ -43,6 +29,19 @@ export default function AdminDashboardPage() {
       </div>
     );
   }
+
+  // Données par défaut si pas de stats
+  const defaultStats = {
+    services: 0,
+    publications: 0,
+    opportunities: 0,
+    trainings: 0,
+    team: 0,
+    messages: 0,
+    projects: { in_progress: 0, completed: 0, upcoming: 0 }
+  };
+
+  const displayStats = stats || defaultStats;
 
   return (
     <AdminLayout>
@@ -57,7 +56,14 @@ export default function AdminDashboardPage() {
 
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {stats.map((stat, index) => {
+          {[
+            { label: 'Services', value: displayStats.services, icon: Briefcase, color: 'bg-blue-500' },
+            { label: 'Publications', value: displayStats.publications, icon: FileText, color: 'bg-green-500' },
+            { label: 'Opportunités', value: displayStats.opportunities, icon: Briefcase, color: 'bg-purple-500' },
+            { label: 'Formations', value: displayStats.trainings, icon: Calendar, color: 'bg-orange-500' },
+            { label: 'Équipe', value: displayStats.team, icon: Users, color: 'bg-pink-500' },
+            { label: 'Messages', value: displayStats.messages, icon: MessageSquare, color: 'bg-indigo-500' },
+          ].map((stat, index) => {
             const Icon = stat.icon;
             return (
               <motion.div
@@ -70,16 +76,19 @@ export default function AdminDashboardPage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm font-medium text-gray-600">{stat.label}</p>
-                    <p className="text-3xl font-bold text-gray-900 mt-2">{stat.value}</p>
+                    <p className="text-3xl font-bold text-gray-900 mt-2">
+                      {statsLoading ? '...' : stat.value}
+                    </p>
                   </div>
                   <div className={`${stat.color} p-3 rounded-lg`}>
                     <Icon className="h-6 w-6 text-white" />
                   </div>
                 </div>
-                <div className="mt-4 flex items-center text-sm text-green-600">
-                  <TrendingUp className="h-4 w-4 mr-1" />
-                  <span>+12% ce mois</span>
-                </div>
+                {statsError && (
+                  <div className="mt-2 text-xs text-red-500">
+                    Erreur de chargement
+                  </div>
+                )}
               </motion.div>
             );
           })}
@@ -91,9 +100,9 @@ export default function AdminDashboardPage() {
             <BarChart
               title="Projets par statut"
               data={[
-                { label: 'En cours', value: 12, color: '#f59e0b' },
-                { label: 'Terminés', value: 28, color: '#10b981' },
-                { label: 'À venir', value: 5, color: '#3b82f6' },
+                { label: 'En cours', value: displayStats.projects.in_progress, color: '#f59e0b' },
+                { label: 'Terminés', value: displayStats.projects.completed, color: '#10b981' },
+                { label: 'À venir', value: displayStats.projects.upcoming, color: '#3b82f6' },
               ]}
               height={250}
             />
@@ -117,22 +126,6 @@ export default function AdminDashboardPage() {
                 color="bg-green-500"
               />
             </div>
-          </div>
-        </div>
-
-        {/* Recent Activity */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Activité récente</h2>
-          <div className="space-y-4">
-            {recentActivity.map((activity, index) => (
-              <div key={index} className="flex items-start gap-4 pb-4 border-b border-gray-100 last:border-0">
-                <div className="w-2 h-2 rounded-full bg-primary mt-2" />
-                <div className="flex-1">
-                  <p className="text-sm font-medium text-gray-900">{activity.action}</p>
-                  <p className="text-xs text-gray-500 mt-1">{activity.time}</p>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
 
