@@ -62,7 +62,7 @@
 ## ✅ ÉTAPE 5 - next-intl (Configuration de base)
 
 ### Fichiers créés
-- ✅ `src/i18n.ts` - Configuration du plugin
+- ✅ `src/i18n.ts` - Configuration du plugin (mis à jour)
 - ✅ `src/messages/fr.json` - Messages français
 - ✅ `src/messages/en.json` - Messages anglais
 
@@ -70,13 +70,14 @@
 - ✅ `next.config.ts` - Plugin intégré
 - ✅ `src/lib/providers.tsx` - NextIntlClientProvider ajouté
 - ✅ `src/app/layout.tsx` - Intégration côté serveur
+- ✅ `src/middleware.ts` - Middleware i18n ajouté
 
 ---
 
-## ⏳ Tâches restantes
+## ⏳ Tâche restante
 
 ### ÉTAPE 5 - next-intl (suite)
-- ⏳ Créer la structure `[locale]/` pour le routing
+- ⏳ Créer la structure `[locale]/` pour le routing (déplacer les pages existantes)
 - ⏳ Ajouter le sélecteur de langue dans le header
 - ⏳ Traduire les pages prioritaires
 
@@ -90,9 +91,10 @@
 - **Fichiers i18n créés** : 3/3 ✅
 - **Fichiers i18n intégrés** : 3/3 ✅
 - **Dashboard connecté** : ✅
+- **Middleware i18n** : ✅
 
 ---
 
 ## 🚀 Prochaine étape recommandée
 
-Souhaitez-vous que je continue avec **le routing i18n** (structure [locale]/) ?
+Souhaitez-vous que je continue avec **le routing i18n** (déplacer les pages dans [locale]/) ?
