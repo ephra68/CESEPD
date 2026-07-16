@@ -1,0 +1,33 @@
+{
+  "navigation": {
+    "home": "Home",
+    "about": "About",
+    "services": "Our Services",
+    "projects": "Projects",
+    "team": "Our Team",
+    "publications": "Publications",
+    "trainings": "Trainings",
+    "opportunities": "Opportunities",
+    "testimonials": "Testimonials",
+    "partners": "Partners",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Study and Evaluation Follow-up Office",
+    "subtitle": "Measure today, improve tomorrow.",
+    "cta_services": "Discover our services",
+    "cta_contact": "Contact us"
+  },
+  "stats": {
+    "years_experience": "Years of experience",
+    "projects_completed": "Projects completed",
+    "consultants": "Consultant experts",
+    "countries": "Countries of intervention"
+  },
+  "common": {
+    "retry": "Retry",
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "no_results": "No results for now"
+  }
+}

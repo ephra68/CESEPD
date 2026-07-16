@@ -1,0 +1,33 @@
+{
+  "navigation": {
+    "home": "Accueil",
+    "about": "À propos",
+    "services": "Nos services",
+    "projects": "Réalisations",
+    "team": "Notre équipe",
+    "publications": "Publications",
+    "trainings": "Formations",
+    "opportunities": "Opportunités",
+    "testimonials": "Témoignages",
+    "partners": "Partenaires",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Cabinet d'Étude en Suivi et Évaluation",
+    "subtitle": "Mesurer aujourd'hui, améliorer demain.",
+    "cta_services": "Découvrir nos services",
+    "cta_contact": "Nous contacter"
+  },
+  "stats": {
+    "years_experience": "Années d'expérience",
+    "projects_completed": "Projets réalisés",
+    "consultants": "Experts consultants",
+    "countries": "Pays d'intervention"
+  },
+  "common": {
+    "retry": "Réessayer",
+    "loading": "Chargement...",
+    "error": "Une erreur est survenue",
+    "no_results": "Aucun résultat pour le moment"
+  }
+}

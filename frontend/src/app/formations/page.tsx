@@ -1,0 +1,94 @@
+'use client';
+
+import { motion } from 'framer-motion';
+import { Calendar, MapPin, Users, AlertCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { MainLayout } from '@/components/layout/main-layout';
+import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
+import { CardSkeleton } from '@/components/ui/skeleton';
+import { useTrainings } from '@/hooks/use-trainings';
+
+export default function FormationsPage() {
+  const { data: trainingsData, isLoading, error } = useTrainings();
+  const trainings = trainingsData?.data || [];
+
+  return (
+    <MainLayout>
+      <SectionWrapper className="section-padding">
+        <Container>
+          <SectionTitle
+            title="Formations"
+            subtitle="Renforcez vos capacités avec nos programmes de formation"
+          />
+
+          {isLoading ? (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[...Array(6)].map((_, i) => (
+                <CardSkeleton key={i} />
+              ))}
+            </div>
+          ) : error ? (
+            <div className="text-center py-12">
+              <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
+              <p className="text-muted-foreground">Impossible de charger les formations</p>
+              <Button variant="outline" className="mt-4" onClick={() => window.location.reload()}>
+                Réessayer
+              </Button>
+            </div>
+          ) : trainings.length > 0 ? (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {trainings.map((training, index) => (
+                <motion.div
+                  key={training.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="group bg-card border border-border rounded-xl overflow-hidden card-hover"
+                >
+                  {training.image && (
+                    <div className="aspect-video bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center">
+                      <img src={training.image} alt={training.title} className="w-full h-full object-cover" />
+                    </div>
+                  )}
+                  <div className="p-6">
+                    <h3 className="font-semibold text-lg mb-3 group-hover:text-primary transition-colors">
+                      {training.title}
+                    </h3>
+                    {training.description && (
+                      <p className="text-sm text-muted-foreground mb-4 line-clamp-3">{training.description}</p>
+                    )}
+                    <div className="space-y-2 text-xs text-muted-foreground">
+                      {training.start_date && (
+                        <div className="flex items-center gap-2">
+                          <Calendar className="h-3 w-3" />
+                          <span>{new Date(training.start_date).toLocaleDateString('fr-FR')}</span>
+                        </div>
+                      )}
+                      {training.location && (
+                        <div className="flex items-center gap-2">
+                          <MapPin className="h-3 w-3" />
+                          <span>{training.location}</span>
+                        </div>
+                      )}
+                      {training.max_participants && (
+                        <div className="flex items-center gap-2">
+                          <Users className="h-3 w-3" />
+                          <span>{training.max_participants} places</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12">
+              <p className="text-muted-foreground">Aucune formation disponible pour le moment</p>
+            </div>
+          )}
+        </Container>
+      </SectionWrapper>
+    </MainLayout>
+  );
+}

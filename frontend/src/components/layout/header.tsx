@@ -1,0 +1,152 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, Search } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { NAV_LINKS, SITE_CONFIG } from '@/lib/constants';
+import { cn } from '@/lib/utils';
+import { SearchDialog } from '@/components/features/search-dialog';
+
+export function Header() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const pathname = usePathname();
+  const isHome = pathname === '/';
+
+  return (
+    <header
+      className={cn(
+        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
+        isHome && !isOpen
+          ? 'bg-transparent'
+          : 'bg-white/95 backdrop-blur-md border-b border-border shadow-sm'
+      )}
+    >
+      <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 md:h-20">
+          {/* Logo */}
+          <Link href="/" className="flex items-center space-x-2">
+            <div className="flex items-center">
+              <span className="text-xl md:text-2xl font-bold tracking-tight">
+                <span className={cn(
+                  'transition-colors',
+                  isHome && !isOpen ? 'text-white' : 'text-primary'
+                )}>
+                  CESEPD
+                </span>
+              </span>
+            </div>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center space-x-1">
+            {NAV_LINKS.slice(0, 6).map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  'px-3 py-2 text-sm font-medium rounded-md transition-all duration-200',
+                  pathname === link.href
+                    ? 'text-primary bg-primary/5'
+                    : isHome && !isOpen
+                      ? 'text-white/90 hover:text-white hover:bg-white/10'
+                      : 'text-muted-foreground hover:text-primary hover:bg-accent'
+                )}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+
+          {/* Desktop CTA */}
+          <div className="hidden lg:flex items-center space-x-3">
+            <button
+              onClick={() => setIsSearchOpen(true)}
+              className={cn(
+                'p-2 rounded-md transition-colors',
+                isHome && !isOpen ? 'text-white hover:bg-white/10' : 'text-muted-foreground hover:bg-accent'
+              )}
+              aria-label="Rechercher"
+            >
+              <Search className="h-5 w-5" />
+            </button>
+            <Link href="/contact">
+              <Button
+                variant={isHome && !isOpen ? 'outline' : 'default'}
+                className={cn(
+                  isHome && !isOpen && 'border-white text-white hover:bg-white hover:text-primary'
+                )}
+              >
+                Nous contacter
+              </Button>
+            </Link>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className={cn(
+              'lg:hidden p-2 rounded-md transition-colors',
+              isHome && !isOpen ? 'text-white' : 'text-foreground'
+            )}
+            aria-label={isOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+          >
+            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Navigation */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2 }}
+            className="lg:hidden bg-white border-b border-border overflow-hidden"
+          >
+            <div className="px-4 py-4 space-y-1">
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className={cn(
+                    'block px-3 py-2.5 rounded-md text-base font-medium transition-colors',
+                    pathname === link.href
+                      ? 'text-primary bg-primary/5'
+                      : 'text-muted-foreground hover:text-primary hover:bg-accent'
+                  )}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <div className="pt-2">
+                <button
+                  onClick={() => {
+                    setIsOpen(false);
+                    setIsSearchOpen(true);
+                  }}
+                  className="flex items-center w-full px-3 py-2.5 text-base font-medium text-muted-foreground hover:text-primary hover:bg-accent rounded-md transition-colors"
+                >
+                  <Search className="h-5 w-5 mr-2" />
+                  Rechercher
+                </button>
+                <Link href="/contact" onClick={() => setIsOpen(false)}>
+                  <Button className="w-full mt-2">Nous contacter</Button>
+                </Link>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Search Dialog */}
+      <SearchDialog isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+    </header>
+  );
+}
