@@ -1,11 +1,13 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Quote, AlertCircle } from 'lucide-react';
+import { Quote, AlertCircle, UserRound } from 'lucide-react';
+import Image from 'next/image';
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
 import { CardSkeleton } from '@/components/ui/skeleton';
 import { useTestimonials } from '@/hooks/use-testimonials';
+
 
 export default function TemoignagesPage() {
   const { data: testimonials, isLoading, error } = useTestimonials();
@@ -47,10 +49,32 @@ export default function TemoignagesPage() {
                   transition={{ delay: index * 0.1 }}
                   className="bg-card border border-border rounded-xl p-6 h-full"
                 >
-                  <Quote className="h-8 w-8 text-green-600 mb-4" />
+                  <div className="flex items-start justify-between gap-4 mb-4">
+                    <Quote className="h-8 w-8 text-green-600" />
+                    <div className="flex items-center gap-3 shrink-0">
+                      {testimonial.image ? (
+                        <div className="w-12 h-12 rounded-full overflow-hidden bg-secondary flex items-center justify-center">
+                          <Image
+                            src={testimonial.image}
+                            alt={`Portrait ${testimonial.name}`}
+                            width={48}
+                            height={48}
+                            className="w-full h-full object-cover"
+                            sizes="48px"
+                          />
+                        </div>
+                      ) : (
+                        <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center">
+                          <UserRound className="h-6 w-6 text-primary/60" />
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
                   <p className="text-muted-foreground leading-relaxed mb-6 italic">
                     "{testimonial.content}"
                   </p>
+
                   <div className="border-t border-border pt-4">
                     <p className="font-semibold text-sm">{testimonial.name}</p>
                     {testimonial.position && (

@@ -1,25 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
-import { apiClient, type PaginationParams } from '@/lib/api-client';
-import type { Consultant } from '@/types';
+import { apiClient } from '@/lib/api-client';
+import { MOCK_TEAM } from '@/lib/mock-data';
 
-export function useTeam(params?: PaginationParams) {
+export function useTeam() {
   return useQuery({
-    queryKey: ['team', params],
+    queryKey: ['team'],
     queryFn: async () => {
-      const response = await apiClient.get<Consultant[]>('/team', params as Record<string, string | number | boolean | undefined>);
-      return apiClient.unwrapResponse<Consultant[]>(response);
+      try {
+        const response = await apiClient.get<any[]>('/consultants');
+        return apiClient.unwrapResponse<any[]>(response);
+      } catch {
+        console.warn('API non disponible, utilisation des données de démonstration');
+        return MOCK_TEAM;
+      }
     },
     staleTime: 5 * 60 * 1000,
-  });
-}
-
-export function useTeamMember(id: string) {
-  return useQuery({
-    queryKey: ['team', id],
-    queryFn: async () => {
-      const response = await apiClient.get<Consultant>(`/team/${id}`);
-      return apiClient.unwrapResponse<Consultant>(response);
-    },
-    enabled: !!id,
   });
 }

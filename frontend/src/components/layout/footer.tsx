@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Mail, Phone, MapPin, ArrowUp } from 'lucide-react';
 import { LinkedInIcon, FacebookIcon, YouTubeIcon } from '@/components/ui/social-icons';
+import { Logo } from '@/components/ui/logo';
 import { SITE_CONFIG, NAV_LINKS, SERVICES_LIST } from '@/lib/constants';
 
 export function Footer() {
@@ -17,11 +18,11 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 py-16">
           {/* Brand */}
           <div className="space-y-4">
-            <h3 className="text-xl font-bold">{SITE_CONFIG.name}</h3>
-            <p className="text-sm text-gray-300 leading-relaxed">
+            <Logo variant="white" size="sm" />
+            <p className="text-sm text-muted-foreground leading-relaxed">
               {SITE_CONFIG.fullName}
             </p>
-            <p className="text-sm text-gray-400 italic">
+            <p className="text-sm text-muted-foreground italic">
               &ldquo;{SITE_CONFIG.slogan}&rdquo;
             </p>
             {/* Social links */}

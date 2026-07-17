@@ -1,25 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
-import { apiClient, type PaginationParams } from '@/lib/api-client';
-import type { Project } from '@/types';
+import { apiClient } from '@/lib/api-client';
+import { MOCK_PROJECTS } from '@/lib/mock-data';
 
-export function useProjects(params?: PaginationParams) {
+export function useProjects() {
   return useQuery({
-    queryKey: ['projects', params],
+    queryKey: ['projects'],
     queryFn: async () => {
-      const response = await apiClient.get<Project[]>('/projects', params as Record<string, string | number | boolean | undefined>);
-      return apiClient.unwrapResponse<Project[]>(response);
+      try {
+        const response = await apiClient.get<any[]>('/projects');
+        return apiClient.unwrapResponse<any[]>(response);
+      } catch {
+        console.warn('API non disponible, utilisation des données de démonstration');
+        return MOCK_PROJECTS;
+      }
     },
     staleTime: 5 * 60 * 1000,
-  });
-}
-
-export function useProject(slug: string) {
-  return useQuery({
-    queryKey: ['projects', slug],
-    queryFn: async () => {
-      const response = await apiClient.get<Project>(`/projects/${slug}`);
-      return apiClient.unwrapResponse<Project>(response);
-    },
-    enabled: !!slug,
   });
 }

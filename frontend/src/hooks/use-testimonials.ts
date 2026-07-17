@@ -1,25 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
-import { apiClient, type PaginationParams } from '@/lib/api-client';
-import type { Testimonial } from '@/types';
+import { apiClient } from '@/lib/api-client';
+import { MOCK_TESTIMONIALS } from '@/lib/mock-data';
 
-export function useTestimonials(params?: PaginationParams) {
+export function useTestimonials() {
   return useQuery({
-    queryKey: ['testimonials', params],
+    queryKey: ['testimonials'],
     queryFn: async () => {
-      const response = await apiClient.get<Testimonial[]>('/testimonials', params as Record<string, string | number | boolean | undefined>);
-      return apiClient.unwrapResponse<Testimonial[]>(response);
+      try {
+        const response = await apiClient.get<any[]>('/testimonials');
+        return apiClient.unwrapResponse<any[]>(response);
+      } catch {
+        console.warn('API non disponible, utilisation des données de démonstration');
+        return MOCK_TESTIMONIALS;
+      }
     },
     staleTime: 5 * 60 * 1000,
-  });
-}
-
-export function useTestimonial(id: string) {
-  return useQuery({
-    queryKey: ['testimonials', id],
-    queryFn: async () => {
-      const response = await apiClient.get<Testimonial>(`/testimonials/${id}`);
-      return apiClient.unwrapResponse<Testimonial>(response);
-    },
-    enabled: !!id,
   });
 }

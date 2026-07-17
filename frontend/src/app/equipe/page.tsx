@@ -1,7 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Users, Mail, AlertCircle } from 'lucide-react';
+import Image from 'next/image';
+import { Mail, AlertCircle, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
@@ -45,11 +46,24 @@ export default function EquipePage() {
                   transition={{ delay: index * 0.1 }}
                   className="group bg-card border border-border rounded-xl overflow-hidden card-hover"
                 >
-                  <div className="aspect-square bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center">
+                  <div className="aspect-square bg-gradient-to-br from-primary/10 to-primary/5 relative overflow-hidden">
                     {member.image ? (
-                      <img src={member.image} alt={`${member.first_name} ${member.last_name}`} className="w-full h-full object-cover" />
+                      <Image
+                        src={member.image}
+                        alt={`Portrait de ${member.first_name} ${member.last_name} - ${member.position}`}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                      />
                     ) : (
-                      <Users className="h-16 w-16 text-primary/30" />
+                      <div className="w-full h-full flex flex-col items-center justify-center">
+                        <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-2">
+                          <User className="h-8 w-8 text-primary/40" />
+                        </div>
+                        <span className="text-xs text-muted-foreground font-medium">
+                          {member.first_name?.charAt(0)}{member.last_name?.charAt(0)}
+                        </span>
+                      </div>
                     )}
                   </div>
                   <div className="p-5">

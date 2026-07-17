@@ -17,8 +17,7 @@ const iconMap: Record<string, React.ElementType> = {
 export default function ServiceDetailPage() {
   const params = useParams();
   const slug = params.slug as string;
-  const { data: serviceResponse, isLoading, error } = useService(slug);
-  const service = serviceResponse?.data;
+  const { data: service, isLoading, error } = useService(slug);
 
   if (isLoading) {
     return (
@@ -55,33 +54,16 @@ export default function ServiceDetailPage() {
     );
   }
 
-  const Icon = service ? (iconMap[service.icon] || BarChart3) : BarChart3;
-
-  if (!service) {
-    return (
-      <MainLayout>
-        <section className="pt-32 pb-20">
-          <Container>
-            <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
-            <h1 className="text-2xl font-bold">Service non trouvé</h1>
-            <p className="text-muted-foreground mt-2">Impossible de charger les détails du service</p>
-            <Link href="/services">
-              <Button variant="outline" className="mt-4">
-                Retour aux services <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </Link>
-          </Container>
-        </section>
-      </MainLayout>
-    );
-  }
+  const Icon = service.icon ? (iconMap[service.icon] || BarChart3) : BarChart3;
 
   return (
     <MainLayout>
       {/* Hero */}
       <section className="relative pt-32 pb-20 bg-primary overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-primary-900" />
-        <Container className="relative z-10">
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-primary/90 to-primary-900/95 z-10" />
+        </div>
+        <Container className="relative z-20">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -176,13 +158,13 @@ export default function ServiceDetailPage() {
                 <div className="bg-card border border-border rounded-xl p-6">
                   <h3 className="font-semibold mb-4">Autres services</h3>
                   <div className="space-y-3">
-                    {SERVICES_LIST.filter((s) => s.slug !== slug).slice(0, 4).map((service) => (
+                    {SERVICES_LIST.filter((s) => s.slug !== slug).slice(0, 4).map((s) => (
                       <Link
-                        key={service.slug}
-                        href={`/services/${service.slug}`}
+                        key={s.slug}
+                        href={`/services/${s.slug}`}
                         className="block text-sm text-muted-foreground hover:text-primary transition-colors"
                       >
-                        {service.title}
+                        {s.title}
                       </Link>
                     ))}
                   </div>

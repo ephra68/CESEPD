@@ -3,12 +3,16 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Logo } from '@/components/ui/logo';
 import { NAV_LINKS, SITE_CONFIG } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { SearchDialog } from '@/components/features/search-dialog';
+import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
+
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -28,18 +32,10 @@ export function Header() {
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
-            <div className="flex items-center">
-              <span className="text-xl md:text-2xl font-bold tracking-tight">
-                <span className={cn(
-                  'transition-colors',
-                  isHome && !isOpen ? 'text-white' : 'text-primary'
-                )}>
-                  CESEPD
-                </span>
-              </span>
-            </div>
-          </Link>
+          <Logo
+            variant={isHome && !isOpen ? 'white' : 'default'}
+            size="md"
+          />
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-1">
@@ -63,6 +59,8 @@ export function Header() {
 
           {/* Desktop CTA */}
           <div className="hidden lg:flex items-center space-x-3">
+            <LanguageSwitcher />
+
             <button
               onClick={() => setIsSearchOpen(true)}
               className={cn(

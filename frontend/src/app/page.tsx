@@ -2,14 +2,16 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   BarChart3, LineChart, Map, ClipboardCheck, FileText, GraduationCap,
   HeadphonesIcon, Shield, Award, Lightbulb, Eye, ChevronRight,
-  ArrowRight, Play, Users, Globe, Briefcase, Calendar, AlertCircle,
+  ArrowRight, Users, Globe, Briefcase, AlertCircle, User,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
+import { HeroBackground } from '@/components/features/hero-background';
 import { SITE_CONFIG, VALUES } from '@/lib/constants';
 import { useServices } from '@/hooks/use-services';
 import { useStats } from '@/hooks/use-stats';
@@ -37,14 +39,8 @@ export default function HomePage() {
           HERO SECTION
       ============================================================ */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* Background overlay avec gradient */}
-        <div className="absolute inset-0 bg-[#0A1F44]">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#0A1F44] via-[#1e3a5f] to-[#0A1F44]" />
-          <div className="absolute inset-0 opacity-20" style={{
-            backgroundImage: `radial-gradient(circle at 25% 50%, rgba(31, 138, 76, 0.3) 0%, transparent 70%),
-                              radial-gradient(circle at 75% 30%, rgba(45, 90, 142, 0.2) 0%, transparent 50%)`,
-          }} />
-        </div>
+        {/* Hero Background avec motif décoratif */}
+        <HeroBackground />
 
         <Container className="relative z-10 text-center">
           <motion.div
@@ -190,11 +186,16 @@ export default function HomePage() {
               </Link>
             </div>
             <div className="relative">
-              <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center">
-                <div className="text-center p-8">
-                  <Briefcase className="h-16 w-16 text-primary/30 mx-auto mb-4" />
-                  <p className="text-muted-foreground italic">Image institutionnelle</p>
-                </div>
+              <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-primary/5 to-primary/10 flex items-center justify-center overflow-hidden">
+                <Image
+                  src="/images/logo/logo.png"
+                  alt="Logo CESEPD - Cabinet d'Étude en Suivi et Évaluation"
+                  width={300}
+                  height={90}
+                  className="object-contain opacity-80"
+                  priority
+                  sizes="(max-width: 768px) 200px, 300px"
+                />
               </div>
               <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-green-600/10 rounded-full blur-2xl" />
             </div>
@@ -351,10 +352,26 @@ export default function HomePage() {
                     <p className="text-muted-foreground leading-relaxed mb-6 italic">
                       {testimonial.content}
                     </p>
-                    <div className="border-t border-border pt-4">
-                      <p className="font-semibold text-sm">{testimonial.name}</p>
-                      <p className="text-xs text-muted-foreground">{testimonial.position}</p>
-                      <p className="text-xs text-green-600 font-medium">{testimonial.organization}</p>
+                    <div className="flex items-center gap-3 border-t border-border pt-4">
+                      {testimonial.image ? (
+                        <Image
+                          src={testimonial.image}
+                          alt={`Portrait ${testimonial.name}`}
+                          width={40}
+                          height={40}
+                          className="w-10 h-10 rounded-full object-cover"
+                          sizes="40px"
+                        />
+                      ) : (
+                        <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
+                          <User className="h-5 w-5 text-primary/40" />
+                        </div>
+                      )}
+                      <div>
+                        <p className="font-semibold text-sm">{testimonial.name}</p>
+                        <p className="text-xs text-muted-foreground">{testimonial.position}</p>
+                        <p className="text-xs text-green-600 font-medium">{testimonial.organization}</p>
+                      </div>
                     </div>
                   </div>
                 </motion.div>

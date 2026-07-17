@@ -1,7 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { FileText, Calendar, AlertCircle } from 'lucide-react';
+import Image from 'next/image';
+import { FileText, Calendar, AlertCircle, ImageIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
@@ -45,9 +46,19 @@ export default function PublicationsPage() {
                   transition={{ delay: index * 0.1 }}
                   className="group bg-card border border-border rounded-xl overflow-hidden card-hover"
                 >
-                  {pub.image && (
+                  {pub.image ? (
+                    <div className="aspect-video bg-gradient-to-br from-primary/10 to-primary/5 relative overflow-hidden">
+                      <Image
+                        src={pub.image}
+                        alt={`Couverture de la publication : ${pub.title}`}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      />
+                    </div>
+                  ) : (
                     <div className="aspect-video bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center">
-                      <img src={pub.image} alt={pub.title} className="w-full h-full object-cover" />
+                      <ImageIcon className="h-12 w-12 text-primary/30" />
                     </div>
                   )}
                   <div className="p-6">

@@ -1,7 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Users, Award, Globe, Target, AlertCircle } from 'lucide-react';
+import Image from 'next/image';
+import { Award, Globe, Target, AlertCircle, Users, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
@@ -198,11 +199,17 @@ export default function AProposPage() {
                   transition={{ delay: index * 0.1 }}
                   className="text-center"
                 >
-                  <div className="w-24 h-24 rounded-full bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center mx-auto mb-4">
+                  <div className="w-24 h-24 rounded-full bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center mx-auto mb-4 relative overflow-hidden">
                     {member.image ? (
-                      <img src={member.image} alt={`${member.first_name} ${member.last_name}`} className="w-full h-full rounded-full object-cover" />
+                      <Image
+                        src={member.image}
+                        alt={`Portrait de ${member.first_name} ${member.last_name} - ${member.position}`}
+                        fill
+                        className="rounded-full object-cover"
+                        sizes="96px"
+                      />
                     ) : (
-                      <Users className="h-10 w-10 text-primary/30" />
+                      <User className="h-10 w-10 text-primary/30" />
                     )}
                   </div>
                   <h3 className="font-semibold text-lg">

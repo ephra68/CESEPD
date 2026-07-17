@@ -16,12 +16,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  
-  // i18n configuration
-  i18n: {
-    locales: ['fr', 'en'],
-    defaultLocale: 'fr',
-  },
 };
 
 export default withNextIntl(nextConfig);

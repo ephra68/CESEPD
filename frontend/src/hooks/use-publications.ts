@@ -1,25 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
-import { apiClient, type PaginationParams } from '@/lib/api-client';
-import type { Publication } from '@/types';
+import { apiClient } from '@/lib/api-client';
+import { MOCK_PUBLICATIONS } from '@/lib/mock-data';
 
-export function usePublications(params?: PaginationParams) {
+export function usePublications() {
   return useQuery({
-    queryKey: ['publications', params],
+    queryKey: ['publications'],
     queryFn: async () => {
-      const response = await apiClient.get<Publication[]>('/publications', params as Record<string, string | number | boolean | undefined>);
-      return apiClient.unwrapResponse<Publication[]>(response);
+      try {
+        const response = await apiClient.get<any[]>('/publications');
+        return apiClient.unwrapResponse<any[]>(response);
+      } catch {
+        console.warn('API non disponible, utilisation des données de démonstration');
+        return MOCK_PUBLICATIONS;
+      }
     },
     staleTime: 5 * 60 * 1000,
-  });
-}
-
-export function usePublication(slug: string) {
-  return useQuery({
-    queryKey: ['publications', slug],
-    queryFn: async () => {
-      const response = await apiClient.get<Publication>(`/publications/${slug}`);
-      return apiClient.unwrapResponse<Publication>(response);
-    },
-    enabled: !!slug,
   });
 }

@@ -1,25 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
-import { apiClient, type PaginationParams } from '@/lib/api-client';
-import type { Training } from '@/types';
+import { apiClient } from '@/lib/api-client';
+import { MOCK_TRAININGS } from '@/lib/mock-data';
 
-export function useTrainings(params?: PaginationParams) {
+export function useTrainings() {
   return useQuery({
-    queryKey: ['trainings', params],
+    queryKey: ['trainings'],
     queryFn: async () => {
-      const response = await apiClient.get<Training[]>('/trainings', params as Record<string, string | number | boolean | undefined>);
-      return apiClient.unwrapResponse<Training[]>(response);
+      try {
+        const response = await apiClient.get<any[]>('/trainings');
+        return apiClient.unwrapResponse<any[]>(response);
+      } catch {
+        console.warn('API non disponible, utilisation des données de démonstration');
+        return MOCK_TRAININGS;
+      }
     },
     staleTime: 5 * 60 * 1000,
-  });
-}
-
-export function useTraining(id: string) {
-  return useQuery({
-    queryKey: ['trainings', id],
-    queryFn: async () => {
-      const response = await apiClient.get<Training>(`/trainings/${id}`);
-      return apiClient.unwrapResponse<Training>(response);
-    },
-    enabled: !!id,
   });
 }

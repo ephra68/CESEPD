@@ -31,6 +31,15 @@ export const metadata: Metadata = {
     'endline',
   ],
   authors: [{ name: SITE_CONFIG.name }],
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/images/logo/logo.svg', type: 'image/svg+xml' },
+    ],
+    apple: [
+      { url: '/images/logo/logo.png', sizes: '180x180', type: 'image/png' },
+    ],
+  },
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
@@ -38,11 +47,20 @@ export const metadata: Metadata = {
     title: SITE_CONFIG.name,
     description: SITE_CONFIG.description,
     siteName: SITE_CONFIG.name,
+    images: [
+      {
+        url: '/images/logo/logo.png',
+        width: 512,
+        height: 512,
+        alt: SITE_CONFIG.name,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: SITE_CONFIG.name,
     description: SITE_CONFIG.description,
+    images: ['/images/logo/logo.png'],
   },
   robots: {
     index: true,

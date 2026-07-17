@@ -2,10 +2,14 @@
 
 import { motion } from 'framer-motion';
 import { AlertCircle } from 'lucide-react';
+import Image from 'next/image';
+
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
 import { Skeleton } from '@/components/ui/skeleton';
 import { usePartners } from '@/hooks/use-partners';
+
+
 
 export default function PartenairesPage() {
   const { data: partners, isLoading, error } = usePartners();
@@ -48,9 +52,20 @@ export default function PartenairesPage() {
                   className="grayscale hover:grayscale-0 transition-all duration-300"
                 >
                   <div className="w-32 h-16 bg-secondary rounded-lg flex items-center justify-center px-4">
-                    <span className="text-sm font-semibold text-muted-foreground text-center">
-                      {partner.name}
-                    </span>
+                    {partner.logo ? (
+                      <Image
+                        src={partner.logo}
+                        alt={`Logo partenaire ${partner.name}`}
+                        width={128}
+                        height={64}
+                        className="w-full h-full object-contain"
+                        sizes="(max-width: 768px) 128px, 128px"
+                      />
+                    ) : (
+                      <span className="text-sm font-semibold text-muted-foreground text-center">
+                        {partner.name}
+                      </span>
+                    )}
                   </div>
                 </motion.div>
               ))}
