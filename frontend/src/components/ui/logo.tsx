@@ -26,10 +26,10 @@ export function Logo({ variant = 'default', className, showText = true, size = '
   const logoSrc = isWhite ? '/images/logo/logo-white.svg' : '/images/logo/logo.png';
 
   return (
-    <Link href="/" className={cn('flex items-center gap-2', className)}>
+    <Link href="/" className={cn('flex items-center gap-3', className)}>
       <Image
         src={logoSrc}
-        alt={SITE_CONFIG.name}
+        alt="Logo CESEPD"
         width={dimensions.width}
         height={dimensions.height}
         className="h-auto w-auto"
@@ -37,7 +37,12 @@ export function Logo({ variant = 'default', className, showText = true, size = '
         sizes={`${dimensions.width}px`}
       />
       {showText && (
-        <span className="sr-only">{SITE_CONFIG.fullName}</span>
+        <span className={cn(
+          'font-bold text-lg tracking-tight',
+          isWhite ? 'text-white' : 'text-primary'
+        )}>
+          {SITE_CONFIG.name}
+        </span>
       )}
     </Link>
   );

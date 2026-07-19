@@ -6,6 +6,7 @@ import { FolderOpen, MapPin, Calendar, AlertCircle, ImageIcon } from 'lucide-rea
 import { Button } from '@/components/ui/button';
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
+import { PageHero } from '@/components/ui/page-hero';
 import { CardSkeleton } from '@/components/ui/skeleton';
 import { useProjects } from '@/hooks/use-projects';
 import { Lightbox } from '@/components/features/lightbox';
@@ -18,12 +19,12 @@ export default function RealisationsPage() {
 
   return (
     <MainLayout>
+      <PageHero
+        title="Nos Réalisations"
+        subtitle="Découvrez nos projets et interventions à travers le monde"
+      />
       <SectionWrapper className="section-padding">
         <Container>
-          <SectionTitle
-            title="Nos Réalisations"
-            subtitle="Découvrez nos projets et interventions à travers le monde"
-          />
 
           {isLoading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

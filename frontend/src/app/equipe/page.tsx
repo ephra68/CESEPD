@@ -6,6 +6,7 @@ import { Mail, AlertCircle, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
+import { PageHero } from '@/components/ui/page-hero';
 import { TeamCardSkeleton } from '@/components/ui/skeleton';
 import { useTeam } from '@/hooks/use-team';
 
@@ -14,12 +15,12 @@ export default function EquipePage() {
 
   return (
     <MainLayout>
+      <PageHero
+        title="Notre Équipe"
+        subtitle="Des experts passionnés au service de votre réussite"
+      />
       <SectionWrapper className="section-padding">
         <Container>
-          <SectionTitle
-            title="Notre Équipe"
-            subtitle="Des experts passionnés au service de votre réussite"
-          />
 
           {isLoading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">

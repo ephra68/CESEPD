@@ -5,6 +5,7 @@ import { Quote, AlertCircle, UserRound } from 'lucide-react';
 import Image from 'next/image';
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
+import { PageHero } from '@/components/ui/page-hero';
 import { CardSkeleton } from '@/components/ui/skeleton';
 import { useTestimonials } from '@/hooks/use-testimonials';
 
@@ -14,12 +15,12 @@ export default function TemoignagesPage() {
 
   return (
     <MainLayout>
+      <PageHero
+        title="Témoignages"
+        subtitle="Ce que disent nos partenaires et clients"
+      />
       <SectionWrapper className="section-padding">
         <Container>
-          <SectionTitle
-            title="Témoignages"
-            subtitle="Ce que disent nos partenaires et clients"
-          />
 
           {isLoading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

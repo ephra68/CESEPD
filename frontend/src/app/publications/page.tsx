@@ -6,6 +6,7 @@ import { FileText, Calendar, AlertCircle, ImageIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
+import { PageHero } from '@/components/ui/page-hero';
 import { CardSkeleton } from '@/components/ui/skeleton';
 import { usePublications } from '@/hooks/use-publications';
 
@@ -14,12 +15,12 @@ export default function PublicationsPage() {
 
   return (
     <MainLayout>
+      <PageHero
+        title="Publications"
+        subtitle="Études, rapports et analyses de nos experts"
+      />
       <SectionWrapper className="section-padding">
         <Container>
-          <SectionTitle
-            title="Publications"
-            subtitle="Études, rapports et analyses de nos experts"
-          />
 
           {isLoading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

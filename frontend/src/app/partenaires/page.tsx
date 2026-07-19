@@ -6,6 +6,7 @@ import Image from 'next/image';
 
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
+import { PageHero } from '@/components/ui/page-hero';
 import { Skeleton } from '@/components/ui/skeleton';
 import { usePartners } from '@/hooks/use-partners';
 
@@ -16,12 +17,12 @@ export default function PartenairesPage() {
 
   return (
     <MainLayout>
+      <PageHero
+        title="Nos Partenaires"
+        subtitle="Ils nous font confiance et nous accompagnent dans notre mission"
+      />
       <SectionWrapper className="section-padding">
         <Container>
-          <SectionTitle
-            title="Nos Partenaires"
-            subtitle="Ils nous font confiance et nous accompagnent dans notre mission"
-          />
 
           {isLoading ? (
             <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">

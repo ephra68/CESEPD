@@ -30,9 +30,9 @@ export const SITE_CONFIG = {
 export const NAV_LINKS = [
   { href: '/', label: 'Accueil' },
   { href: '/a-propos', label: 'À propos' },
-  { href: '/services', label: 'Nos services' },
+  { href: '/services', label: 'Services' },
   { href: '/realisations', label: 'Réalisations' },
-  { href: '/equipe', label: 'Notre équipe' },
+  { href: '/equipe', label: 'Équipe' },
   { href: '/publications', label: 'Publications' },
   { href: '/formations', label: 'Formations' },
   { href: '/opportunites', label: 'Opportunités' },

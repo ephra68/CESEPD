@@ -7,6 +7,7 @@ import { ArrowRight, BarChart3, LineChart, Map, ClipboardCheck, FileText, Gradua
 import { Button } from '@/components/ui/button';
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container } from '@/components/ui/section-wrapper';
+import { Breadcrumb } from '@/components/ui/breadcrumb';
 import { SERVICES_LIST } from '@/lib/constants';
 import { useService } from '@/hooks/use-services';
 
@@ -69,6 +70,10 @@ export default function ServiceDetailPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
+            <Breadcrumb items={[
+              { label: 'Services', href: '/services' },
+              { label: service.name }
+            ]} />
             <div className="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center mb-6">
               <Icon className="h-7 w-7 text-green-400" />
             </div>

@@ -6,6 +6,7 @@ import { Calendar, MapPin, Users, AlertCircle, ImageIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
+import { PageHero } from '@/components/ui/page-hero';
 import { CardSkeleton } from '@/components/ui/skeleton';
 import { useTrainings } from '@/hooks/use-trainings';
 
@@ -14,12 +15,12 @@ export default function FormationsPage() {
 
   return (
     <MainLayout>
+      <PageHero
+        title="Formations"
+        subtitle="Renforcez vos capacités avec nos programmes de formation"
+      />
       <SectionWrapper className="section-padding">
         <Container>
-          <SectionTitle
-            title="Formations"
-            subtitle="Renforcez vos capacités avec nos programmes de formation"
-          />
 
           {isLoading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

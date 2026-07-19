@@ -5,6 +5,7 @@ import { Briefcase, MapPin, Calendar, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
+import { PageHero } from '@/components/ui/page-hero';
 import { CardSkeleton } from '@/components/ui/skeleton';
 import { useOpportunities } from '@/hooks/use-opportunities';
 
@@ -13,12 +14,12 @@ export default function OpportunitesPage() {
 
   return (
     <MainLayout>
+      <PageHero
+        title="Opportunités"
+        subtitle="Rejoignez notre équipe ou collaborez avec nous"
+      />
       <SectionWrapper className="section-padding">
         <Container>
-          <SectionTitle
-            title="Opportunités"
-            subtitle="Rejoignez notre équipe ou collaborez avec nous"
-          />
 
           {isLoading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

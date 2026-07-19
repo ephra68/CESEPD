@@ -223,6 +223,33 @@
 .stagger-4 { animation-delay: 0.4s; }
 
 /* ============================================================
+   MICRO-INTERACTIONS
+   ============================================================ */
+
+/* Lien avec animation de soulignement */
+.nav-link {
+  @apply relative;
+}
+
+.nav-link::after {
+  content: '';
+  @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
+}
+
+.nav-link:hover::after {
+  @apply w-full;
+}
+
+/* Bouton avec transition douce */
+.btn-transition {
+  @apply transition-all duration-200 ease-in-out;
+}
+
+.btn-transition:active {
+  @apply scale-[0.97];
+}
+
+/* ============================================================
    ACCESSIBILITÉ
    ============================================================ */
 
