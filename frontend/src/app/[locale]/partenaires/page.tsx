@@ -10,8 +10,6 @@ import { PageHero } from '@/components/ui/page-hero';
 import { Skeleton } from '@/components/ui/skeleton';
 import { usePartners } from '@/hooks/use-partners';
 
-
-
 export default function PartenairesPage() {
   const { data: partners, isLoading, error } = usePartners();
 

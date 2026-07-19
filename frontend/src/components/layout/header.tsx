@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/ui/logo';
-import { NAV_LINKS, SITE_CONFIG } from '@/lib/constants';
+import { SITE_CONFIG } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { SearchDialog } from '@/components/features/search-dialog';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
@@ -39,7 +39,14 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-1">
-            {NAV_LINKS.slice(0, 6).map((link) => (
+            {[
+              { href: '/', label: 'Accueil' },
+              { href: '/a-propos', label: 'À propos' },
+              { href: '/services', label: 'Services' },
+              { href: '/realisations', label: 'Réalisations' },
+              { href: '/equipe', label: 'Équipe' },
+              { href: '/publications', label: 'Publications' },
+            ].map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -108,7 +115,18 @@ export function Header() {
             className="lg:hidden bg-white border-b border-border overflow-hidden"
           >
             <div className="px-4 py-4 space-y-1">
-              {NAV_LINKS.map((link) => (
+              {[
+                { href: '/', label: 'Accueil' },
+                { href: '/a-propos', label: 'À propos' },
+                { href: '/services', label: 'Services' },
+                { href: '/realisations', label: 'Réalisations' },
+                { href: '/equipe', label: 'Équipe' },
+                { href: '/publications', label: 'Publications' },
+                { href: '/formations', label: 'Formations' },
+                { href: '/opportunites', label: 'Opportunités' },
+                { href: '/temoignages', label: 'Témoignages' },
+                { href: '/contact', label: 'Contact' },
+              ].map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}

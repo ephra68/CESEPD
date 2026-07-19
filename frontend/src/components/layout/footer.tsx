@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Mail, Phone, MapPin, ArrowUp } from 'lucide-react';
 import { LinkedInIcon, FacebookIcon, YouTubeIcon } from '@/components/ui/social-icons';
 import { Logo } from '@/components/ui/logo';
-import { SITE_CONFIG, NAV_LINKS, SERVICES_LIST } from '@/lib/constants';
+import { SITE_CONFIG, SERVICES_LIST } from '@/lib/constants';
 
 export function Footer() {
   const scrollToTop = () => {
@@ -61,7 +61,13 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-4 text-white">Liens rapides</h4>
             <ul className="space-y-2.5">
-              {NAV_LINKS.slice(0, 5).map((link) => (
+              {[
+                { href: '/', label: 'Accueil' },
+                { href: '/a-propos', label: 'À propos' },
+                { href: '/services', label: 'Services' },
+                { href: '/realisations', label: 'Réalisations' },
+                { href: '/equipe', label: 'Équipe' },
+              ].map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}

@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { SITE_CONFIG } from '@/lib/constants';
+import { locales } from '@/i18n';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.url;
@@ -25,10 +26,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/contact',
   ];
 
-  return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: route === '' ? 'daily' : 'weekly',
-    priority: route === '' ? 1 : 0.8,
-  }));
+  // Generate sitemap for each locale
+  const sitemaps: MetadataRoute.Sitemap = locales.flatMap((locale) =>
+    routes.map((route) => ({
+      url: `${baseUrl}/${locale}${route}`,
+      lastModified: new Date(),
+      changeFrequency: route === '' ? ('daily' as const) : ('weekly' as const),
+      priority: route === '' ? 1 : 0.8,
+    }))
+  );
+
+  return sitemaps;
 }

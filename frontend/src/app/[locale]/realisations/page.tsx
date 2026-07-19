@@ -2,22 +2,26 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { Calendar, MapPin, Users, AlertCircle, ImageIcon } from 'lucide-react';
+import { FolderOpen, MapPin, Calendar, AlertCircle, ImageIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
 import { PageHero } from '@/components/ui/page-hero';
 import { CardSkeleton } from '@/components/ui/skeleton';
-import { useTrainings } from '@/hooks/use-trainings';
+import { useProjects } from '@/hooks/use-projects';
+import { Lightbox } from '@/components/features/lightbox';
+import { useState } from 'react';
 
-export default function FormationsPage() {
-  const { data: trainings, isLoading, error } = useTrainings();
+export default function RealisationsPage() {
+  const { data: projects, isLoading, error } = useProjects();
+  const [lightboxImages, setLightboxImages] = useState<string[]>([]);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   return (
     <MainLayout>
       <PageHero
-        title="Formations"
-        subtitle="Renforcez vos capacités avec nos programmes de formation"
+        title="Nos Réalisations"
+        subtitle="Découvrez nos projets et interventions à travers le monde"
       />
       <SectionWrapper className="section-padding">
         <Container>
@@ -31,29 +35,35 @@ export default function FormationsPage() {
           ) : error ? (
             <div className="text-center py-12">
               <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
-              <p className="text-muted-foreground">Impossible de charger les formations</p>
+              <p className="text-muted-foreground">Impossible de charger les réalisations</p>
               <Button variant="outline" className="mt-4" onClick={() => window.location.reload()}>
                 Réessayer
               </Button>
             </div>
-          ) : (trainings && trainings.length > 0) ? (
+          ) : (projects && projects.length > 0) ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {trainings.map((training, index) => (
+              {projects.map((project, index) => (
                 <motion.div
-                  key={training.id}
+                  key={project.id}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
                   className="group bg-card border border-border rounded-xl overflow-hidden card-hover"
                 >
-                  {training.image ? (
-                    <div className="aspect-video bg-gradient-to-br from-primary/10 to-primary/5 relative overflow-hidden">
+                  {project.image ? (
+                    <div
+                      className="aspect-video bg-gradient-to-br from-primary/10 to-primary/5 relative overflow-hidden cursor-pointer"
+                      onClick={() => {
+                        setLightboxImages([project.image!]);
+                        setIsLightboxOpen(true);
+                      }}
+                    >
                       <Image
-                        src={training.image}
-                        alt={`Photo formation : ${training.title}`}
+                        src={project.image}
+                        alt={`Photo du projet : ${project.title}`}
                         fill
-                        className="object-cover"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       />
                     </div>
@@ -63,29 +73,27 @@ export default function FormationsPage() {
                     </div>
                   )}
                   <div className="p-6">
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
+                      <FolderOpen className="h-3 w-3" />
+                      <span className="capitalize">{project.status}</span>
+                    </div>
                     <h3 className="font-semibold text-lg mb-3 group-hover:text-primary transition-colors">
-                      {training.title}
+                      {project.title}
                     </h3>
-                    {training.description && (
-                      <p className="text-sm text-muted-foreground mb-4 line-clamp-3">{training.description}</p>
+                    {project.description && (
+                      <p className="text-sm text-muted-foreground mb-4 line-clamp-3">{project.description}</p>
                     )}
                     <div className="space-y-2 text-xs text-muted-foreground">
-                      {training.start_date && (
-                        <div className="flex items-center gap-2">
-                          <Calendar className="h-3 w-3" />
-                          <span>{new Date(training.start_date).toLocaleDateString('fr-FR')}</span>
-                        </div>
-                      )}
-                      {training.location && (
+                      {project.location && (
                         <div className="flex items-center gap-2">
                           <MapPin className="h-3 w-3" />
-                          <span>{training.location}</span>
+                          <span>{project.location}</span>
                         </div>
                       )}
-                      {training.max_participants && (
+                      {project.start_date && (
                         <div className="flex items-center gap-2">
-                          <Users className="h-3 w-3" />
-                          <span>{training.max_participants} places</span>
+                          <Calendar className="h-3 w-3" />
+                          <span>{new Date(project.start_date).toLocaleDateString('fr-FR')}</span>
                         </div>
                       )}
                     </div>
@@ -95,11 +103,18 @@ export default function FormationsPage() {
             </div>
           ) : (
             <div className="text-center py-12">
-              <p className="text-muted-foreground">Aucune formation disponible pour le moment</p>
+              <p className="text-muted-foreground">Aucune réalisation pour le moment</p>
             </div>
           )}
         </Container>
       </SectionWrapper>
+
+      {/* Lightbox */}
+      <Lightbox
+        images={lightboxImages}
+        isOpen={isLightboxOpen}
+        onClose={() => setIsLightboxOpen(false)}
+      />
     </MainLayout>
   );
 }
