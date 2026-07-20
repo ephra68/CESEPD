@@ -2,12 +2,14 @@
 
 import { motion } from 'framer-motion';
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Clock, Send, AlertCircle, CheckCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, Send, AlertCircle, CheckCircle, MessageCircle, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
 import { useContact } from '@/hooks/use-contact';
 import { SITE_CONFIG } from '@/lib/constants';
+import { LinkedInIcon, FacebookIcon, YouTubeIcon } from '@/components/ui/social-icons';
+import { MapComponent } from '@/components/features/map-component';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -80,6 +82,23 @@ export default function ContactPage() {
 
                   <div className="flex items-start gap-3">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                      <MessageCircle className="h-5 w-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="font-medium text-sm">WhatsApp</p>
+                      <a
+                        href={`https://wa.me/${SITE_CONFIG.whatsapp?.replace(/[^0-9]/g, '')}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                      >
+                        {SITE_CONFIG.whatsapp}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                       <MapPin className="h-5 w-5 text-primary" />
                     </div>
                     <div>
@@ -97,6 +116,48 @@ export default function ContactPage() {
                       <p className="text-sm text-muted-foreground">Lun - Ven: 8h00 - 17h00</p>
                     </div>
                   </div>
+                </div>
+              </div>
+
+              {/* Réseaux sociaux */}
+              <div>
+                <h3 className="text-xl font-semibold mb-4">Suivez-nous</h3>
+                <div className="flex space-x-3">
+                  <a
+                    href={SITE_CONFIG.social.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-3 bg-primary/10 rounded-lg hover:bg-primary/20 transition-colors"
+                    aria-label="LinkedIn"
+                  >
+                    <LinkedInIcon className="h-5 w-5 text-primary" />
+                  </a>
+                  <a
+                    href={SITE_CONFIG.social.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-3 bg-primary/10 rounded-lg hover:bg-primary/20 transition-colors"
+                    aria-label="Facebook"
+                  >
+                    <FacebookIcon className="h-5 w-5 text-primary" />
+                  </a>
+                  <a
+                    href={SITE_CONFIG.social.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-3 bg-primary/10 rounded-lg hover:bg-primary/20 transition-colors"
+                    aria-label="YouTube"
+                  >
+                    <YouTubeIcon className="h-5 w-5 text-primary" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Google Maps */}
+              <div>
+                <h3 className="text-xl font-semibold mb-4">Nous trouver</h3>
+                <div className="rounded-xl overflow-hidden border border-border h-48 bg-secondary flex items-center justify-center">
+                  <MapComponent projects={[]} />
                 </div>
               </div>
             </div>
@@ -255,4 +316,3 @@ export default function ContactPage() {
     </MainLayout>
   );
 }
-

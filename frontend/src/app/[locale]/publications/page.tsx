@@ -1,24 +1,56 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { FileText, Calendar, AlertCircle } from 'lucide-react';
+import { FileText, Calendar, AlertCircle, Download, Filter } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
 import { CardSkeleton } from '@/components/ui/skeleton';
 import { usePublications } from '@/hooks/use-publications';
+import { PageHero } from '@/components/ui/page-hero';
+import { useState } from 'react';
 
 export default function PublicationsPage() {
   const { data: publications, isLoading, error } = usePublications();
+  const [filterType, setFilterType] = useState<string>('');
+
+  const types = publications ? [...new Set(publications.map(p => p.publication_type))] : [];
+  const filtered = filterType ? publications?.filter(p => p.publication_type === filterType) : publications;
 
   return (
     <MainLayout>
+      <PageHero
+        title="Publications"
+        subtitle="Études, rapports et analyses de nos experts"
+      />
+
       <SectionWrapper className="section-padding">
         <Container>
-          <SectionTitle
-            title="Publications"
-            subtitle="Études, rapports et analyses de nos experts"
-          />
+          {/* Filtres */}
+          {types.length > 0 && (
+            <div className="flex flex-wrap items-center gap-3 mb-8">
+              <Filter className="h-4 w-4 text-muted-foreground" />
+              <button
+                onClick={() => setFilterType('')}
+                className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                  !filterType ? 'bg-primary text-white' : 'bg-secondary text-muted-foreground hover:bg-secondary/80'
+                }`}
+              >
+                Toutes
+              </button>
+              {types.map(type => (
+                <button
+                  key={type}
+                  onClick={() => setFilterType(type)}
+                  className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                    filterType === type ? 'bg-primary text-white' : 'bg-secondary text-muted-foreground hover:bg-secondary/80'
+                  }`}
+                >
+                  {type}
+                </button>
+              ))}
+            </div>
+          )}
 
           {isLoading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -34,9 +66,9 @@ export default function PublicationsPage() {
                 Réessayer
               </Button>
             </div>
-          ) : (publications && publications.length > 0) ? (
+          ) : (filtered && filtered.length > 0) ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {publications.map((pub, index) => (
+              {filtered.map((pub, index) => (
                 <motion.div
                   key={pub.id}
                   initial={{ opacity: 0, y: 20 }}
@@ -66,7 +98,18 @@ export default function PublicationsPage() {
                       {pub.title}
                     </h3>
                     {pub.description && (
-                      <p className="text-sm text-muted-foreground line-clamp-3">{pub.description}</p>
+                      <p className="text-sm text-muted-foreground line-clamp-3 mb-4">{pub.description}</p>
+                    )}
+                    {pub.file_path && (
+                      <a
+                        href={pub.file_path}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:text-primary/80 transition-colors"
+                      >
+                        <Download className="h-3 w-3" />
+                        Télécharger le document
+                      </a>
                     )}
                   </div>
                 </motion.div>
@@ -82,4 +125,3 @@ export default function PublicationsPage() {
     </MainLayout>
   );
 }
-

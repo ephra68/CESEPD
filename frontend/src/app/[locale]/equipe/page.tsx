@@ -1,25 +1,27 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Users, Mail, AlertCircle } from 'lucide-react';
+import { Users, Mail, AlertCircle, FileText } from 'lucide-react';
+import { LinkedInIcon } from '@/components/ui/social-icons';
 import { Button } from '@/components/ui/button';
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
 import { TeamCardSkeleton } from '@/components/ui/skeleton';
 import { useTeam } from '@/hooks/use-team';
+import { PageHero } from '@/components/ui/page-hero';
 
 export default function EquipePage() {
   const { data: team, isLoading, error } = useTeam();
 
   return (
     <MainLayout>
+      <PageHero
+        title="Notre Équipe"
+        subtitle="Des experts passionnés au service de votre réussite"
+      />
+
       <SectionWrapper className="section-padding">
         <Container>
-          <SectionTitle
-            title="Notre Équipe"
-            subtitle="Des experts passionnés au service de votre réussite"
-          />
-
           {isLoading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {[...Array(4)].map((_, i) => (
@@ -45,7 +47,7 @@ export default function EquipePage() {
                   transition={{ delay: index * 0.1 }}
                   className="group bg-card border border-border rounded-xl overflow-hidden card-hover"
                 >
-                  <div className="aspect-square bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center">
+                  <div className="aspect-square bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center relative">
                     {member.image ? (
                       <img src={member.image} alt={`${member.first_name} ${member.last_name}`} className="w-full h-full object-cover" />
                     ) : (
@@ -60,10 +62,39 @@ export default function EquipePage() {
                     {member.expertise && (
                       <p className="text-xs text-muted-foreground mb-3 line-clamp-2">{member.expertise}</p>
                     )}
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <Mail className="h-3 w-3" />
-                      <a href={`mailto:${member.email}`} className="hover:text-primary transition-colors">
-                        {member.email}
+                    <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                      <div className="flex items-center gap-1">
+                        <Mail className="h-3 w-3" />
+                        <a href={`mailto:${member.email}`} className="hover:text-primary transition-colors">
+                          {member.email}
+                        </a>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 mt-3 pt-3 border-t border-border">
+                      <a
+                        href={`mailto:${member.email}`}
+                        className="flex items-center gap-1 text-xs text-primary hover:text-primary/80 transition-colors"
+                      >
+                        <Mail className="h-3 w-3" />
+                        Contacter
+                      </a>
+                      <span className="text-muted-foreground">·</span>
+                      <a
+                        href="#"
+                        className="flex items-center gap-1 text-xs text-muted-foreground hover:text-primary transition-colors"
+                        title="Télécharger le CV"
+                      >
+                        <FileText className="h-3 w-3" />
+                        CV
+                      </a>
+                      <span className="text-muted-foreground">·</span>
+                      <a
+                        href="#"
+                        className="flex items-center gap-1 text-xs text-muted-foreground hover:text-primary transition-colors"
+                        title="Profil LinkedIn"
+                      >
+                        <LinkedInIcon className="h-3 w-3" />
+                        LinkedIn
                       </a>
                     </div>
                   </div>
@@ -80,4 +111,3 @@ export default function EquipePage() {
     </MainLayout>
   );
 }
-

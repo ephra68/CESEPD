@@ -2,16 +2,24 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { Award, Globe, Target, AlertCircle, Users, User } from 'lucide-react';
+import { Award, Globe, Target, AlertCircle, Users, User, Shield, Lightbulb, Eye, Clock, BookOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
 import { StatCardSkeleton, TeamCardSkeleton } from '@/components/ui/skeleton';
 import { useStats } from '@/hooks/use-stats';
 import { useTeam } from '@/hooks/use-team';
+import { VALUES } from '@/lib/constants';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
+const iconMap: Record<string, React.ElementType> = {
+  Shield, Award, Lightbulb, User, Eye, Target,
+};
 
 export default function AProposPage() {
+  const pathname = usePathname();
+  const locale = pathname.split('/')[1] || 'fr';
   const { data: stats, isLoading: statsLoading, error: statsError } = useStats();
   const { data: team, isLoading: teamLoading, error: teamError } = useTeam();
 
@@ -36,34 +44,78 @@ export default function AProposPage() {
         </Container>
       </section>
 
-      {/* Mission & Vision */}
+      {/* Historique */}
       <SectionWrapper className="section-padding">
         <Container>
-          <div className="grid md:grid-cols-2 gap-12">
-            <div>
-              <SectionTitle title="Notre Mission" subtitle="" />
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                Le CESEPD accompagne les organisations dans la mesure de leur impact et l'amélioration de leurs programmes de développement.
+          <div className="max-w-4xl mx-auto">
+            <SectionTitle
+              title="Notre histoire"
+              subtitle="Plus de 15 ans d'engagement au service du développement"
+            />
+            <div className="space-y-4 text-muted-foreground leading-relaxed">
+              <p>
+                Fondé il y a plus de 15 ans au Tchad, le <strong>Cabinet d'Étude en Suivi et Évaluation de Projet de Développement (CESEPD)</strong> est né de la conviction que la mesure rigoureuse de l'impact est essentielle à l'efficacité des programmes de développement.
               </p>
-              <p className="text-muted-foreground leading-relaxed">
-                Nous combinons expertise technique et connaissance approfondie des contextes locaux pour fournir des solutions sur mesure.
+              <p>
+                Depuis sa création, le CESEPD a accompagné plus de 200 projets dans une vingtaine de pays d'Afrique centrale et occidentale, travaillant avec les principales agences des Nations Unies, des ONG internationales, des gouvernements et des institutions de financement du développement.
               </p>
-            </div>
-            <div>
-              <SectionTitle title="Notre Vision" subtitle="" />
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                Devenir le cabinet de référence en suivi-évaluation en Afrique centrale et occidentale.
+              <p>
+                Notre équipe, composée de consultants seniors aux profils complémentaires, combine une expertise technique de pointe avec une connaissance approfondie des réalités locales. Cette double compétence nous permet de concevoir des solutions adaptées, contextualisées et durables.
               </p>
-              <p className="text-muted-foreground leading-relaxed">
-                Nous aspirons à un monde où chaque projet de développement est mesuré, évalué et amélioré en continu.
+              <p>
+                Aujourd'hui, le CESEPD est reconnu comme un acteur de référence dans le domaine du suivi-évaluation en Afrique francophone, intervenant dans des secteurs aussi variés que la santé, l'éducation, la sécurité alimentaire, le développement rural, l'eau et l'assainissement, et la gouvernance.
               </p>
             </div>
           </div>
         </Container>
       </SectionWrapper>
 
-      {/* Stats */}
+      {/* Mission & Vision */}
       <SectionWrapper className="section-padding bg-secondary/50">
+        <Container>
+          <div className="grid md:grid-cols-2 gap-12">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <Target className="h-6 w-6 text-primary" />
+                </div>
+                <h2 className="text-2xl font-bold">Notre Mission</h2>
+              </div>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Le CESEPD accompagne les organisations dans la mesure de leur impact et l'amélioration de leurs programmes de développement, en fournissant des données fiables, des analyses rigoureuses et des recommandations actionnables.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                Nous combinons expertise technique et connaissance approfondie des contextes locaux pour fournir des solutions sur mesure, ancrées dans la réalité du terrain.
+              </p>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <Globe className="h-6 w-6 text-primary" />
+                </div>
+                <h2 className="text-2xl font-bold">Notre Vision</h2>
+              </div>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Devenir le cabinet de référence en suivi-évaluation en Afrique centrale et occidentale, reconnu pour la qualité de ses analyses et l'impact de ses interventions.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                Nous aspirons à un monde où chaque projet de développement est mesuré, évalué et amélioré en continu, maximisant ainsi son impact sur les communautés.
+              </p>
+            </motion.div>
+          </div>
+        </Container>
+      </SectionWrapper>
+
+      {/* Stats */}
+      <SectionWrapper className="section-padding">
         <Container>
           <SectionTitle
             title="Nos chiffres clés"
@@ -108,47 +160,16 @@ export default function AProposPage() {
         </Container>
       </SectionWrapper>
 
-      {/* Valeurs */}
-      <SectionWrapper className="section-padding">
+      {/* Valeurs (6 valeurs complètes) */}
+      <SectionWrapper className="section-padding bg-secondary/50">
         <Container>
           <SectionTitle
             title="Nos valeurs"
             subtitle="Des principes qui guident chacune de nos actions"
           />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                icon: Award,
-                title: 'Intégrité',
-                description: 'Nous agissons avec transparence et éthique dans toutes nos relations.',
-              },
-              {
-                icon: Target,
-                title: 'Excellence',
-                description: 'Nous visons la plus haute qualité dans chaque projet que nous réalisons.',
-              },
-              {
-                icon: Globe,
-                title: 'Innovation',
-                description: 'Nous adoptons les meilleures pratiques et outils pour maximiser l\'impact.',
-              },
-              {
-                icon: Users,
-                title: 'Professionnalisme',
-                description: 'Notre équipe expérimentée garantit un service de qualité supérieure.',
-              },
-              {
-                icon: Award,
-                title: 'Transparence',
-                description: 'Nous communiquons clairement et régulièrement avec nos clients.',
-              },
-              {
-                icon: Target,
-                title: 'Redevabilité',
-                description: 'Nous sommes responsables des résultats et de l\'impact de nos interventions.',
-              },
-            ].map((value, index) => {
-              const Icon = value.icon;
+            {VALUES.map((value: any, index: number) => {
+              const Icon = iconMap[value.icon] || Shield;
               return (
                 <motion.div
                   key={value.title}
@@ -171,7 +192,7 @@ export default function AProposPage() {
       </SectionWrapper>
 
       {/* Équipe dirigeante */}
-      <SectionWrapper className="section-padding bg-secondary/50">
+      <SectionWrapper className="section-padding">
         <Container>
           <SectionTitle
             title="Notre équipe dirigeante"
@@ -229,7 +250,7 @@ export default function AProposPage() {
           )}
 
           <div className="text-center mt-12">
-            <Link href="/equipe">
+            <Link href={`/${locale}/equipe`}>
               <Button size="lg" className="bg-primary hover:bg-primary/90">
                 Voir toute l'équipe
               </Button>
@@ -247,7 +268,7 @@ export default function AProposPage() {
           <p className="text-lg text-gray-300 max-w-2xl mx-auto mb-8">
             Contactez-nous dès aujourd'hui pour discuter de votre projet et découvrir comment notre expertise peut vous aider.
           </p>
-          <Link href="/contact">
+          <Link href={`/${locale}/contact`}>
             <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white px-8 py-6 text-lg">
               Contactez-nous
             </Button>

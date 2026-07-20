@@ -1,25 +1,30 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Calendar, MapPin, Users, AlertCircle } from 'lucide-react';
+import { Calendar, MapPin, Users, AlertCircle, Clock, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MainLayout } from '@/components/layout/main-layout';
 import { SectionWrapper, Container, SectionTitle } from '@/components/ui/section-wrapper';
 import { CardSkeleton } from '@/components/ui/skeleton';
 import { useTrainings } from '@/hooks/use-trainings';
+import { PageHero } from '@/components/ui/page-hero';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export default function FormationsPage() {
+  const pathname = usePathname();
+  const locale = pathname.split('/')[1] || 'fr';
   const { data: trainings, isLoading, error } = useTrainings();
 
   return (
     <MainLayout>
+      <PageHero
+        title="Formations"
+        subtitle="Renforcez vos capacités avec nos programmes de formation certifiants"
+      />
+
       <SectionWrapper className="section-padding">
         <Container>
-          <SectionTitle
-            title="Formations"
-            subtitle="Renforcez vos capacités avec nos programmes de formation"
-          />
-
           {isLoading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[...Array(6)].map((_, i) => (
@@ -57,11 +62,20 @@ export default function FormationsPage() {
                     {training.description && (
                       <p className="text-sm text-muted-foreground mb-4 line-clamp-3">{training.description}</p>
                     )}
-                    <div className="space-y-2 text-xs text-muted-foreground">
+                    <div className="space-y-2 text-xs text-muted-foreground mb-4">
                       {training.start_date && (
                         <div className="flex items-center gap-2">
                           <Calendar className="h-3 w-3" />
-                          <span>{new Date(training.start_date).toLocaleDateString('fr-FR')}</span>
+                          <span>
+                            {new Date(training.start_date).toLocaleDateString('fr-FR', {
+                              day: 'numeric', month: 'long', year: 'numeric'
+                            })}
+                            {training.end_date && (
+                              <> - {new Date(training.end_date).toLocaleDateString('fr-FR', {
+                                day: 'numeric', month: 'long', year: 'numeric'
+                              })}</>
+                            )}
+                          </span>
                         </div>
                       )}
                       {training.location && (
@@ -73,10 +87,16 @@ export default function FormationsPage() {
                       {training.max_participants && (
                         <div className="flex items-center gap-2">
                           <Users className="h-3 w-3" />
-                          <span>{training.max_participants} places</span>
+                          <span>{training.max_participants} places disponibles</span>
                         </div>
                       )}
                     </div>
+                    <Link href={`/${locale}/contact`}>
+                      <Button size="sm" className="w-full bg-primary hover:bg-primary/90">
+                        <ExternalLink className="mr-2 h-3 w-3" />
+                        S'inscrire
+                      </Button>
+                    </Link>
                   </div>
                 </motion.div>
               ))}
@@ -91,4 +111,3 @@ export default function FormationsPage() {
     </MainLayout>
   );
 }
-

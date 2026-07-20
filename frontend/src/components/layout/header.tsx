@@ -46,12 +46,16 @@ export function Header() {
               { href: '/realisations', label: 'Réalisations' },
               { href: '/equipe', label: 'Équipe' },
               { href: '/publications', label: 'Publications' },
+              { href: '/formations', label: 'Formations' },
+              { href: '/opportunites', label: 'Opportunités' },
+              { href: '/temoignages', label: 'Témoignages' },
+              { href: '/partenaires', label: 'Partenaires' },
             ].map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  'px-3 py-2 text-sm font-medium rounded-md transition-all duration-200',
+                  'px-2.5 py-2 text-sm font-medium rounded-md transition-all duration-200',
                   pathname === link.href
                     ? 'text-primary bg-primary/5'
                     : isHome && !isOpen

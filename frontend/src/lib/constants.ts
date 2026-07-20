@@ -172,8 +172,18 @@ export const VALUES = [
     icon: 'Lightbulb',
   },
   {
+    title: 'Professionnalisme',
+    description: 'Engagement envers les plus hauts standards de compétence et de rigueur.',
+    icon: 'User',
+  },
+  {
     title: 'Transparence',
     description: 'Communication claire et ouverte avec tous nos partenaires.',
     icon: 'Eye',
+  },
+  {
+    title: 'Redevabilité',
+    description: 'Responsabilité assumée des résultats et de l\'impact de nos interventions.',
+    icon: 'Target',
   },
 ] as const;

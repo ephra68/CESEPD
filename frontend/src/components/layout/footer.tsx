@@ -67,6 +67,12 @@ export function Footer() {
                 { href: '/services', label: 'Services' },
                 { href: '/realisations', label: 'Réalisations' },
                 { href: '/equipe', label: 'Équipe' },
+                { href: '/publications', label: 'Publications' },
+                { href: '/formations', label: 'Formations' },
+                { href: '/opportunites', label: 'Opportunités' },
+                { href: '/temoignages', label: 'Témoignages' },
+                { href: '/partenaires', label: 'Partenaires' },
+                { href: '/contact', label: 'Contact' },
               ].map((link) => (
                 <li key={link.href}>
                   <Link
