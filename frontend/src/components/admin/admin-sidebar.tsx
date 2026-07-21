@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { LayoutDashboard, FileText, Users, Briefcase, Calendar, MessageSquare, Settings, LogOut, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Logo } from '@/components/ui/logo';
 
 const menuItems = [
   { href: '/admin', label: 'Tableau de bord', icon: LayoutDashboard },
@@ -38,9 +39,9 @@ export function AdminSidebar() {
           isOpen ? 'translate-x-0' : '-translate-x-full'
         )}
       >
-        <div className="p-6">
-          <h2 className="text-2xl font-bold text-primary">CESEPD</h2>
-          <p className="text-sm text-gray-600 mt-1">Administration</p>
+        <div className="p-6 flex flex-col items-center">
+          <Logo size="sm" showText={true} />
+          <p className="text-sm text-gray-600 mt-2">Administration</p>
         </div>
 
         <nav className="px-4 space-y-1">

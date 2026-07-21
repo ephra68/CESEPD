@@ -101,7 +101,7 @@ export default function AdminServicesPage() {
                           <Edit className="h-4 w-4" />
                         </button>
                         <button 
-                          onClick={() => handleDelete(service.id)}
+                          onClick={() => handleDelete(String(service.id))}
                           disabled={isDeleting}
                           className="text-red-600 hover:text-red-800 disabled:opacity-50"
                         >

@@ -231,9 +231,9 @@ export default function ServiceDetailPage() {
           <Container>
             <div className="text-center py-12">
               <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
-              <h1 className="text-2xl font-bold mb-4">Service non trouve</h1>
+              <h1 className="text-2xl font-bold mb-4">Service non trouvé</h1>
               <p className="text-muted-foreground mb-6">
-                Le service que vous recherchez nn'existe pasapos;existe pas ou a ete supprime.
+                Le service que vous recherchez n&rsquo;existe pas ou a été supprimé.
               </p>
               <Link href={`/${locale}/services`}>
                 <Button>

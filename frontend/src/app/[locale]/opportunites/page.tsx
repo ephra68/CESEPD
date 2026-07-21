@@ -24,6 +24,7 @@ export default function OpportunitesPage() {
       <PageHero
         title="Opportunités"
         subtitle="Rejoignez notre équipe ou collaborez avec nous"
+        breadcrumbs={[{ label: 'Accueil', href: '/fr' }, { label: 'Opportunités' }]}
       />
 
       <SectionWrapper className="section-padding">

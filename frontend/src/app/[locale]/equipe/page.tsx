@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { Users, Mail, AlertCircle, FileText } from 'lucide-react';
 import { LinkedInIcon } from '@/components/ui/social-icons';
 import { Button } from '@/components/ui/button';
@@ -18,6 +19,7 @@ export default function EquipePage() {
       <PageHero
         title="Notre Équipe"
         subtitle="Des experts passionnés au service de votre réussite"
+        breadcrumbs={[{ label: 'Accueil', href: '/fr' }, { label: 'Équipe' }]}
       />
 
       <SectionWrapper className="section-padding">
@@ -47,9 +49,9 @@ export default function EquipePage() {
                   transition={{ delay: index * 0.1 }}
                   className="group bg-card border border-border rounded-xl overflow-hidden card-hover"
                 >
-                  <div className="aspect-square bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center relative">
+                  <div className="aspect-square bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center relative overflow-hidden">
                     {member.image ? (
-                      <img src={member.image} alt={`${member.first_name} ${member.last_name}`} className="w-full h-full object-cover" />
+                      <Image src={member.image} alt={`${member.first_name} ${member.last_name} - ${member.position}`} fill className="object-cover" sizes="(max-width: 768px) 50vw, 25vw" />
                     ) : (
                       <Users className="h-16 w-16 text-primary/30" />
                     )}

@@ -12,6 +12,7 @@ import { SITE_CONFIG } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { SearchDialog } from '@/components/features/search-dialog';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
+import { NavDropdown } from '@/components/ui/nav-dropdown';
 
 
 export function Header() {
@@ -24,17 +25,15 @@ export function Header() {
     <header
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-        isHome && !isOpen
-          ? 'bg-transparent'
-          : 'bg-white/95 backdrop-blur-md border-b border-border shadow-sm'
+        'bg-white/95 backdrop-blur-md border-b border-border shadow-sm'
       )}
     >
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <Logo
-            variant={isHome && !isOpen ? 'white' : 'default'}
-            size="md"
+            variant="default"
+            size="sm"
           />
 
           {/* Desktop Navigation */}
@@ -42,30 +41,77 @@ export function Header() {
             {[
               { href: '/', label: 'Accueil' },
               { href: '/a-propos', label: 'À propos' },
-              { href: '/services', label: 'Services' },
+              { 
+                label: 'Services',
+                children: [
+                  { href: '/services/suivi-evaluation', label: 'Suivi-Évaluation' },
+                  { href: '/services/analyse-donnees', label: 'Analyse de Données' },
+                  { href: '/services/sig-cartographie', label: 'SIG & Cartographie' },
+                  { href: '/services/enquetes', label: 'Enquêtes Numériques' },
+                  { href: '/services/etudes', label: 'Études & Recherches' },
+                  { href: '/services/formation', label: 'Formation' },
+                  { href: '/services/assistance-technique', label: 'Assistance Technique' },
+                  { href: '/services', label: '→ Voir tous les services', highlight: true },
+                ]
+              },
               { href: '/realisations', label: 'Réalisations' },
+              { 
+                label: 'Ressources',
+                children: [
+                  { href: '/publications', label: 'Publications' },
+                  { href: '/formations', label: 'Formations' },
+                  { href: '/opportunites', label: 'Opportunités' },
+                ]
+              },
               { href: '/equipe', label: 'Équipe' },
-              { href: '/publications', label: 'Publications' },
-              { href: '/formations', label: 'Formations' },
-              { href: '/opportunites', label: 'Opportunités' },
               { href: '/temoignages', label: 'Témoignages' },
               { href: '/partenaires', label: 'Partenaires' },
-            ].map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  'px-2.5 py-2 text-sm font-medium rounded-md transition-all duration-200',
-                  pathname === link.href
-                    ? 'text-primary bg-primary/5'
-                    : isHome && !isOpen
-                      ? 'text-white/90 hover:text-white hover:bg-white/10'
-                      : 'text-muted-foreground hover:text-primary hover:bg-accent'
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
+              { href: '/contact', label: 'Contact' },
+            ].map((link) => {
+              if ('children' in link) {
+                const isActive = link.children?.some(c => pathname === c.href);
+                return (
+                  <NavDropdown
+                    key={link.label}
+                    label={link.label}
+                    isActive={isActive || false}
+                    isHome={isHome && !isOpen}
+                  >
+                    {link.children?.map(child => (
+                      <Link
+                        key={child.href}
+                        href={child.href}
+                        className={cn(
+                          'block px-4 py-2 text-sm rounded-md transition-colors',
+                          pathname === child.href
+                            ? 'text-primary bg-primary/5'
+                            : 'text-foreground hover:bg-accent',
+                          child.highlight && 'font-semibold border-t border-border mt-1 pt-2'
+                        )}
+                      >
+                        {child.label}
+                      </Link>
+                    ))}
+                  </NavDropdown>
+                );
+              }
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={cn(
+                    'px-2.5 py-2 text-sm font-medium rounded-md transition-all duration-200',
+                    pathname === link.href
+                      ? 'text-primary bg-primary/5'
+                      : isHome && !isOpen
+                        ? 'text-white/90 hover:text-white hover:bg-white/10'
+                        : 'text-muted-foreground hover:text-primary hover:bg-accent'
+                  )}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
 
           {/* Desktop CTA */}
@@ -129,6 +175,7 @@ export function Header() {
                 { href: '/formations', label: 'Formations' },
                 { href: '/opportunites', label: 'Opportunités' },
                 { href: '/temoignages', label: 'Témoignages' },
+                { href: '/partenaires', label: 'Partenaires' },
                 { href: '/contact', label: 'Contact' },
               ].map((link) => (
                 <Link

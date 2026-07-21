@@ -22,6 +22,7 @@ export default function RealisationsPage() {
       <PageHero
         title="Nos Réalisations"
         subtitle="Découvrez nos projets et interventions à travers le monde"
+        breadcrumbs={[{ label: 'Accueil', href: '/fr' }, { label: 'Réalisations' }]}
       />
       <SectionWrapper className="section-padding">
         <Container>

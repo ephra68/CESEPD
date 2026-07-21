@@ -1,72 +1,104 @@
 'use client';
 
+import { useMemo } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 
+// Positions prédéfinies pour les particules (déterministes)
+const PARTICLE_CONFIGS = [
+  { left: 5, top: 12, dur: 3.2, delay: 0.3 },
+  { left: 15, top: 45, dur: 4.1, delay: 1.2 },
+  { left: 25, top: 78, dur: 3.7, delay: 0.8 },
+  { left: 35, top: 22, dur: 5.0, delay: 2.1 },
+  { left: 45, top: 65, dur: 3.5, delay: 1.5 },
+  { left: 55, top: 15, dur: 4.3, delay: 0.4 },
+  { left: 62, top: 85, dur: 3.9, delay: 2.8 },
+  { left: 70, top: 35, dur: 4.7, delay: 1.1 },
+  { left: 78, top: 55, dur: 3.3, delay: 3.2 },
+  { left: 85, top: 10, dur: 5.2, delay: 0.6 },
+  { left: 90, top: 72, dur: 3.8, delay: 2.4 },
+  { left: 8, top: 90, dur: 4.0, delay: 1.8 },
+  { left: 32, top: 38, dur: 3.6, delay: 0.9 },
+  { left: 48, top: 48, dur: 4.5, delay: 2.6 },
+  { left: 68, top: 28, dur: 3.4, delay: 1.4 },
+  { left: 18, top: 60, dur: 4.2, delay: 3.5 },
+  { left: 52, top: 92, dur: 3.1, delay: 0.7 },
+  { left: 75, top: 18, dur: 4.8, delay: 2.0 },
+  { left: 95, top: 42, dur: 3.9, delay: 1.9 },
+  { left: 40, top: 8, dur: 4.4, delay: 0.2 },
+];
+
 /**
- * HeroBackground - Arrière-plan visuel pour la section hero de l'accueil.
- * Utilise un motif SVG géométrique élégant + dégradés.
- * Quand une vraie photo sera fournie, remplacer le SVG par une image next/image.
+ * HeroBackground - Arrière-plan avec photo réelle pour la section hero.
  */
 export function HeroBackground() {
-  return (
-    <div className="absolute inset-0 bg-[#0A1F44]">
-      {/* Dégradé principal */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#0A1F44] via-[#1e3a5f] to-[#0A1F44]" />
+  const particles = useMemo(() => PARTICLE_CONFIGS, []);
 
-      {/* Motif SVG géométrique subtil */}
-      <div className="absolute inset-0 opacity-[0.08]">
-        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="hero-grid" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
-              <circle cx="40" cy="40" r="1.5" fill="white" />
-              <circle cx="0" cy="0" r="1" fill="white" opacity="0.5" />
-              <circle cx="80" cy="0" r="1" fill="white" opacity="0.5" />
-              <circle cx="0" cy="80" r="1" fill="white" opacity="0.5" />
-              <circle cx="80" cy="80" r="1" fill="white" opacity="0.5" />
-              <line x1="0" y1="40" x2="80" y2="40" stroke="white" strokeWidth="0.3" opacity="0.2" />
-              <line x1="40" y1="0" x2="40" y2="80" stroke="white" strokeWidth="0.3" opacity="0.2" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#hero-grid)" />
-        </svg>
-      </div>
+  return (
+    <div className="absolute inset-0 overflow-hidden">
+      {/* Photo d'arrière-plan réelle */}
+      <Image
+        src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1932&auto=format&fit=crop"
+        alt="Vue aérienne de N'Djamena - consulting au Tchad"
+        fill
+        className="object-cover"
+        priority
+        sizes="100vw"
+      />
+
+      {/* Overlay sombre pour lisibilité du texte */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0A1F44]/95 via-[#0A1F44]/90 to-[#0A1F44]/90" />
+      
+      {/* Overlay supplémentaire de texture */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0A1F44]/80 via-transparent to-transparent" />
 
       {/* Cercles lumineux décoratifs */}
       <motion.div
-        className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full opacity-[0.12]"
+        className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full"
         style={{
-          background: 'radial-gradient(circle, rgba(31, 138, 76, 0.4) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(34,197,94,0.15) 0%, transparent 70%)',
         }}
         animate={{
-          scale: [1, 1.1, 1],
-          opacity: [0.12, 0.18, 0.12],
+          scale: [1, 1.15, 1],
+          opacity: [0.6, 1, 0.6],
         }}
         transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
       />
       <motion.div
-        className="absolute bottom-1/3 right-1/4 w-80 h-80 rounded-full opacity-[0.08]"
+        className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full"
         style={{
-          background: 'radial-gradient(circle, rgba(45, 90, 142, 0.3) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%)',
         }}
         animate={{
-          scale: [1, 1.15, 1],
-          opacity: [0.08, 0.14, 0.08],
+          scale: [1, 1.2, 1],
+          opacity: [0.5, 0.8, 0.5],
         }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
+        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
       />
 
-      {/* Lignes de connexion décoratives */}
-      <svg
-        className="absolute inset-0 w-full h-full opacity-[0.04]"
-        viewBox="0 0 1440 900"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <line x1="200" y1="100" x2="600" y2="700" stroke="white" strokeWidth="1" />
-        <line x1="600" y1="700" x2="1200" y2="300" stroke="white" strokeWidth="1" />
-        <line x1="1200" y1="300" x2="800" y2="100" stroke="white" strokeWidth="1" />
-        <line x1="800" y1="100" x2="200" y2="100" stroke="white" strokeWidth="1" />
-      </svg>
+      {/* Particules lumineuses subtiles */}
+      <div className="absolute inset-0 opacity-20">
+        {particles.map((p, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-1 h-1 bg-green-400 rounded-full"
+            style={{
+              left: `${p.left}%`,
+              top: `${p.top}%`,
+            }}
+            animate={{
+              opacity: [0, 1, 0],
+              scale: [0, 1.5, 0],
+            }}
+            transition={{
+              duration: p.dur,
+              repeat: Infinity,
+              delay: p.delay,
+              ease: 'easeInOut',
+            }}
+          />
+        ))}
+      </div>
     </div>
   );
 }

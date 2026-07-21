@@ -26,6 +26,7 @@ export default function ServicesPage() {
       <PageHero
         title="Nos Services"
         subtitle="Des solutions complètes en suivi-évaluation, analyse de données et renforcement des capacités"
+        breadcrumbs={[{ label: 'Accueil', href: '/fr' }, { label: 'Services' }]}
       />
       <SectionWrapper className="section-padding">
         <Container>
@@ -58,8 +59,8 @@ export default function ServicesPage() {
                   >
                     <Link href={`/${locale}/services/${service.slug}`}>
                       <div className="group h-full bg-card border border-border rounded-xl p-6 card-hover cursor-pointer">
-                        <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                          <Icon className="h-6 w-6 text-primary" />
+                        <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-lg shadow-green-500/20">
+                          <Icon className="h-7 w-7 text-white" />
                         </div>
                         <h3 className="text-lg font-semibold mb-2">{service.name}</h3>
                         <p className="text-sm text-muted-foreground leading-relaxed mb-4">

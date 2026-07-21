@@ -5,7 +5,7 @@ const withNextIntl = createNextIntlPlugin('./src/i18n.ts');
 
 const nextConfig: NextConfig = {
   // Allow dev origin for network access
-  allowedDevOrigins: ['192.168.100.58'],
+  allowedDevOrigins: ['192.168.100.58', '10.160.32.32'],
   
   // Image optimization
   images: {

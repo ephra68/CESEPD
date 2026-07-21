@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { FileText, Calendar, AlertCircle, Download, Filter } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MainLayout } from '@/components/layout/main-layout';
@@ -22,6 +23,10 @@ export default function PublicationsPage() {
       <PageHero
         title="Publications"
         subtitle="Études, rapports et analyses de nos experts"
+        breadcrumbs={[
+          { label: 'Accueil', href: '/fr' },
+          { label: 'Publications' },
+        ]}
       />
 
       <SectionWrapper className="section-padding">
@@ -78,8 +83,8 @@ export default function PublicationsPage() {
                   className="group bg-card border border-border rounded-xl overflow-hidden card-hover"
                 >
                   {pub.image && (
-                    <div className="aspect-video bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center">
-                      <img src={pub.image} alt={pub.title} className="w-full h-full object-cover" />
+                    <div className="aspect-video bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center relative">
+                      <Image src={pub.image} alt={`Publication: ${pub.title}`} fill className="object-cover" sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                     </div>
                   )}
                   <div className="p-6">

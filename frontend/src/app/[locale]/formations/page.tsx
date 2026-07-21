@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { Calendar, MapPin, Users, AlertCircle, Clock, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MainLayout } from '@/components/layout/main-layout';
@@ -21,6 +22,7 @@ export default function FormationsPage() {
       <PageHero
         title="Formations"
         subtitle="Renforcez vos capacités avec nos programmes de formation certifiants"
+        breadcrumbs={[{ label: 'Accueil', href: '/fr' }, { label: 'Formations' }]}
       />
 
       <SectionWrapper className="section-padding">
@@ -51,8 +53,8 @@ export default function FormationsPage() {
                   className="group bg-card border border-border rounded-xl overflow-hidden card-hover"
                 >
                   {training.image && (
-                    <div className="aspect-video bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center">
-                      <img src={training.image} alt={training.title} className="w-full h-full object-cover" />
+                    <div className="aspect-video bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center relative">
+                      <Image src={training.image} alt={`Formation: ${training.title}`} fill className="object-cover" sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                     </div>
                   )}
                   <div className="p-6">

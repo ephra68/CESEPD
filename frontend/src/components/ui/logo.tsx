@@ -13,9 +13,9 @@ interface LogoProps {
 }
 
 const sizeMap = {
-  sm: { width: 120, height: 36 },
-  md: { width: 160, height: 48 },
-  lg: { width: 200, height: 60 },
+  sm: { width: 36, height: 27 },
+  md: { width: 44, height: 33 },
+  lg: { width: 52, height: 39 },
 };
 
 export function Logo({ variant = 'default', className, showText = true, size = 'md' }: LogoProps) {
@@ -26,19 +26,19 @@ export function Logo({ variant = 'default', className, showText = true, size = '
   const logoSrc = isWhite ? '/images/logo/logo-white.svg' : '/images/logo/logo.png';
 
   return (
-    <Link href="/" className={cn('flex items-center gap-3', className)}>
+    <Link href="/" className={cn('flex flex-col items-center gap-0', className)}>
       <Image
         src={logoSrc}
         alt="Logo CESEPD"
         width={dimensions.width}
         height={dimensions.height}
-        className="h-auto w-auto"
         priority
         sizes={`${dimensions.width}px`}
+        style={{ width: dimensions.width, height: dimensions.height }}
       />
       {showText && (
         <span className={cn(
-          'font-bold text-lg tracking-tight',
+          'font-bold text-[10px] leading-none tracking-tight whitespace-nowrap',
           isWhite ? 'text-white' : 'text-primary'
         )}>
           {SITE_CONFIG.name}
